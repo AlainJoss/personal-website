@@ -38,8 +38,8 @@ export const projects: Project[] = [
   {
     context: 'WSL – research assistant',
     title: 'Food web robustness',
-    description: 'For a species-level metaweb dataset for Switzerland, I contributed to validation, analysis and visualization.',
-    detail: 'For a second study, I developed a node-removal algorithm for directed graphs and the simulations that assess food web robustness under species and habitat loss. Co-author of two papers published in Nature Portfolio journals.',
+    description: 'I contributed validation, analysis and visualization to a species-level metaweb dataset for Switzerland.',
+    detail: 'I also developed a node-removal algorithm and the simulations that assess food web robustness under species and habitat loss. Co-author of two papers in Nature Portfolio journals.',
     tags: ['data validation', 'graph algorithms', 'simulation'],
     href: 'https://www.nature.com/articles/s42003-025-08396-y',
     linkLabel: 'Communications Biology',
