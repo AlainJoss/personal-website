@@ -1,98 +1,94 @@
 ---
-import { projects, forecasting } from '../data/projects';
+import { thesis, projects, forecasting } from '../data/projects';
 import '../styles/global.css';
 const entries = forecasting ? [...projects, forecasting] : projects;
-const sections = (['research', 'products'] as const).filter((section) =>
-  entries.some((project) => project.section === section),
-);
+const title = 'Alain Joss — Machine learning engineer';
+const description = 'Machine learning engineer in Zürich. Master’s thesis at the Swiss Data Science Center on guided flow matching for extreme weather scenarios. Scientific data pipelines at SLF and WSL.';
+const email = 'alain.joss.1998@gmail.com';
+// TODO: add Alain’s CV at public/cv.pdf. Every CV button uses this path and 404s until the file exists.
+const cvHref = '/cv.pdf';
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="ML engineer in Zürich. MSc in data science from the University of Zürich. Thesis on guided flow matching for extreme weather." />
-    <meta property="og:title" content="Alain Joss — Data science &amp; ML engineering" />
-    <meta property="og:description" content="ML engineer in Zürich. MSc in data science from the University of Zürich. Thesis on guided flow matching for extreme weather." />
+    <meta name="description" content={description} />
+    <link rel="canonical" href="https://alainjoss.ch/" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://alainjoss.ch/" />
     <meta name="theme-color" content="#f2efe7" />
-    <title>Alain Joss — Data science &amp; ML engineering</title>
+    <title>{title}</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
-    <a class="skip-link" href="#featured">Skip to content</a>
+    <a class="skip-link" href="#top">Skip to content</a>
     <div class="shell">
       <div class="header-backdrop">
       <header class="masthead">
-        <span class="wordmark">alain joss</span>
-        <nav aria-label="Main navigation"><a href="#featured" aria-current="location">Featured</a><a href="#projects">Projects</a><a href="#approach">Approach</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+        <a class="wordmark" href="#top">alain joss</a>
+        <nav aria-label="Main navigation"><a href="#thesis">Thesis</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
       </header>
       </div>
       <main>
-        <section id="featured" class="intro featured" aria-labelledby="heading">
+        <section id="top" class="intro featured" aria-labelledby="heading">
           <h1 id="heading"><span>Machine learning engineer.</span><span>Generative models and data pipelines for science.</span></h1>
           <div class="featured-intro">
-            <p>Hi, I’m Alain.<br />ML engineer in Zürich. I recently completed my master’s in Data Science at the University of Zürich.</p>
-            <p>For my thesis at the Swiss Data Science Center, “Guided Flow Matching for Extreme Weather Scenarios”, I developed and evaluated guidance methods for flow-matching-based generative weather models. I co-authored papers in Scientific Data and Communications Biology on food webs, and at SLF I built a pipeline that segments micro-CT scans of snow up to 100 GB.</p>
-            <p>I won first place at the ETH Energy Now Challenge. I built the ML pipeline for a prototype controller that optimizes large-scale heat pump operation. Two team members are now developing it into the startup Elenir. I’m looking for an ML role at a startup.</p>
+            <p>I’m Alain. For my master’s thesis at the Swiss Data Science Center, I developed guidance methods that steer flow-matching weather models towards extreme scenarios.</p>
+            <p>MSc in Data Science, University of Zürich, 2026. Research assistant at SLF and WSL, first place at the ETH Energy Now Challenge. I’m looking for an ML engineering role at a startup.</p>
           </div>
           <div class="cta-row">
-            <!-- PLACEHOLDER: /cv.pdf — add Alain’s CV at public/cv.pdf. This link 404s until that file is there. -->
-            <a class="contact-cta" href="/cv.pdf">CV ↗</a>
-            <a class="contact-secondary" href="#contact">Get in touch</a>
+            <a class="contact-cta" href={cvHref}>CV ↗</a>
+            <a class="contact-secondary" href={`mailto:${email}`}>Email me</a>
           </div>
         </section>
-        <section id="projects" class="page-section" aria-labelledby="projects-heading">
-          <h2 class="section-heading" id="projects-heading">Projects</h2>
-          <p class="section-intro">Selected research and tools I’ve built or contributed to.</p>
-          {sections.map(section => (
-          <section class="project-section" aria-labelledby={`${section}-heading`}>
-            <h2 class="project-section-title" id={`${section}-heading`}>{section === 'research' ? 'Selected research' : 'Products in progress'}</h2>
+        <section id="thesis" class="page-section" aria-labelledby="thesis-heading">
+          <a class="flagship" href={thesis.href}>
+            <p class="card-context">{thesis.context}</p>
+            <h2 id="thesis-heading">{thesis.title}</h2>
+            <p class="flagship-summary">{thesis.description}</p>
+            <ol class="flagship-steps">
+              {thesis.steps.map(step => <li><span class="step-label">{step.label}</span>{step.text}</li>)}
+            </ol>
+            <ul class="tags" aria-label="Topics">{thesis.tags.map(tag => <li>{tag}</li>)}</ul>
+            <div class="card-link">{thesis.linkLabel}<span aria-hidden="true">↗</span></div>
+          </a>
+        </section>
+        <section id="work" class="page-section" aria-labelledby="work-heading">
+          <h2 class="section-heading" id="work-heading">Other work</h2>
           <div class="project-grid">
-            {entries.filter(project => project.section === section).map((project) => {
+            {entries.map((project) => {
               const Card = project.href ? 'a' : 'article';
               return (
               <Card class="project-card" href={project.href}>
+                <p class="card-context">{project.context}</p>
                 <h3>{project.title}</h3>
                 <p class="project-summary">{project.description}</p>
-                {project.detail && <p class="project-detail">{project.detail}</p>}
+                <p class="project-detail">{project.detail}</p>
                 <ul class="tags" aria-label="Topics">{project.tags.map(tag => <li>{tag}</li>)}</ul>
-                <div class="card-link">{project.linkLabel}{project.href && <span aria-hidden="true">↗</span>}</div>
+                {project.href && <div class="card-link">{project.linkLabel}<span aria-hidden="true">↗</span></div>}
               </Card>
               );
             })}
-          </div>
-          </section>
-          ))}
-        </section>
-
-        <section id="approach" class="page-section" aria-labelledby="approach-heading">
-          <h2 class="section-heading" id="approach-heading">Approach</h2>
-          <p class="section-intro">An engineer at heart, curious across disciplines.</p>
-          <div class="approach-grid">
-            <div><h3>Understand the problem</h3><p>I start with the question, the data, and the people using the results. The aim is a useful solution with assumptions that are clear.</p></div>
-            <div><h3>Build across the stack</h3><p>I connect data processing, modeling, and interactive analysis, turning experiments into reusable tools and reproducible workflows.</p></div>
-            <div><h3>Keep understanding intact</h3><p>I use automation to reduce repetitive work while keeping methods and results inspectable. Better tools should support better mental models.</p></div>
           </div>
         </section>
         <section id="about" class="page-section" aria-labelledby="about-heading">
           <h2 class="section-heading" id="about-heading">About</h2>
           <div class="about-copy">
-            <p>I’m Alain Joss, an ML engineer based in Zürich. I work on machine learning and scientific computing. I’m curious about systems, I like moving between disciplines, and I particularly like building things.</p>
-            <p>I hold a master’s degree in Data Science from the University of Zürich and a bachelor’s degree in Business Administration with a minor in Computer Science from the University of Bern.</p>
+            <p>I’m based in Zürich. I hold a master’s degree in Data Science from the University of Zürich (2026) and a bachelor’s degree in Business Administration with a minor in Computer Science from the University of Bern.</p>
             <p>My experience includes research at SLF and WSL, from large-scale scientific data pipelines to ecological network simulations, and teaching Data Science for Environmental Systems at ETH Zurich.</p>
-            <p>I’m interested in tools that automate repetitive work while preserving understanding and helping people develop new mental models.</p>
           </div>
         </section>
         <section id="contact" class="page-section contact-section" aria-labelledby="contact-heading">
-          <h2 class="section-heading" id="contact-heading">Let’s build something useful.</h2>
-          <p class="section-intro">Email is the best way to reach me.</p>
+          <h2 class="section-heading" id="contact-heading">Contact</h2>
+          <p class="section-intro">Email is the best way to reach me: <a href={`mailto:${email}`}>{email}</a></p>
           <div class="cta-row">
-            <!-- PLACEHOLDER: /cv.pdf — add Alain’s CV at public/cv.pdf. This link 404s until that file is there. -->
-            <a class="contact-cta" href="/cv.pdf">CV ↗</a>
-            <a class="contact-secondary" href="mailto:alain.joss.1998@gmail.com">Get in touch</a>
+            <a class="contact-cta" href={cvHref}>CV ↗</a>
+            <a class="contact-secondary" href="https://github.com/alainjoss">GitHub ↗</a>
+            <a class="contact-secondary" href="https://linkedin.com/in/alainjoss">LinkedIn ↗</a>
           </div>
-          <div class="contact-links"><a href="https://github.com/alainjoss">GitHub ↗</a><a href="https://linkedin.com/in/alainjoss">LinkedIn ↗</a><a href="mailto:alain.joss.1998@gmail.com">Email ↗</a></div>
         </section>
       </main>
     </div>
@@ -102,7 +98,7 @@ const sections = (['research', 'products'] as const).filter((section) =>
       let queued = false;
       function updateNavigation() {
         const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
-        const active = atBottom ? sections.at(-1) : [...sections].reverse().find(section => section.getBoundingClientRect().top <= 180) ?? sections[0];
+        const active = atBottom ? sections.at(-1) : [...sections].reverse().find(section => section.getBoundingClientRect().top <= 180);
         links.forEach(link => {
           if (link.hash === `#${active?.id}`) link.setAttribute('aria-current', 'location');
           else link.removeAttribute('aria-current');

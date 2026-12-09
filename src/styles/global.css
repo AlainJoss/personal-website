@@ -47,7 +47,7 @@ a { color: inherit; text-underline-offset: 4px; }
   padding: 4px 0;
   border-bottom: 1px solid var(--line);
 }
-.wordmark { font-size: 16px; letter-spacing: .02em; font-weight: 700; white-space: nowrap; }
+.wordmark { font-size: 16px; letter-spacing: .02em; font-weight: 700; white-space: nowrap; text-decoration: none; }
 nav { display: flex; gap: 6px; font-size: var(--text); color: var(--body-secondary); }
 nav a, .contact-links a, footer a {
   display: inline-flex;
@@ -73,9 +73,8 @@ h1 {
 .intro-copy { margin: 0; font-size: 1.03125rem; line-height: 1.5; color: var(--ink); }
 .eyebrow { font-size: var(--small); color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
 
-#projects { padding-bottom: 4rem; }
 
-.project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; }
+.project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.15rem; }
 .project-card {
   display: flex;
   flex-direction: column;
@@ -158,8 +157,6 @@ footer a { text-decoration: none; }
   .masthead { flex-wrap: wrap; gap: 6px; }
   nav { margin-left: auto; }
 }
-.project-section + .project-section { margin-top: 2.5rem; }
-.project-section-title { margin: 0 0 1rem; font-size: 26px; font-weight: 700; line-height: 1.35; letter-spacing: -.01em; }
 .intro-copy { max-width: 47rem; }
 .contact-cta {
   display: inline-flex;
@@ -231,11 +228,6 @@ footer a { text-decoration: none; }
 .page-section { padding: 64px 0; border-top: 1px solid var(--line); }
 .section-heading { font-size: 32px; font-weight: 700; line-height: 1.2; letter-spacing: -.015em; margin: 0 0 12px; }
 .section-intro { color: var(--body-secondary); max-width: 45em; margin: 0 0 32px; font-size: 16px; line-height: 1.6; }
-.project-section-title { font-size: 20px; }
-.approach-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
-.approach-grid h3 { font-size: 17px; line-height: 1.4; margin: 0 0 12px; }
-.approach-grid p { margin: 0; color: var(--body-secondary); line-height: 1.65; }
-.experience-note { margin: 32px 0 0; color: var(--muted); max-width: 55em; }
 .contact-section { padding-bottom: 80px; }
 .contact-section .section-intro { margin-bottom: 0; }
 @media (max-width: 700px) {
@@ -247,8 +239,34 @@ footer a { text-decoration: none; }
   .featured-intro { font-size: 15px; }
   .page-section { padding: 40px 0; scroll-margin-top: 155px; }
   .section-heading { font-size: 27px; }
-  .approach-grid { grid-template-columns: 1fr; gap: 24px; }
 }
 @media (max-width: 480px) {
   .masthead nav { width: 100%; justify-content: space-between; margin-left: 0; }
 }
+
+/* Thesis flagship: the one wide card, with the accent shadow the CV button uses. */
+.card-context { margin: 0 0 .75rem; font-size: var(--small); color: var(--muted); letter-spacing: .03em; }
+.flagship {
+  display: block;
+  padding: 36px 36px 0;
+  border: 1.5px solid var(--card-border);
+  border-radius: 14px;
+  background: var(--panel);
+  box-shadow: 5px 5px 0 var(--accent);
+  text-decoration: none;
+  transition: transform .15s, box-shadow .15s;
+}
+.flagship:hover, .flagship:focus-visible { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--accent); }
+.flagship h2 { max-width: 22em; margin: 0 0 1rem; font-size: clamp(24px, 3.2vw, 36px); font-weight: 700; line-height: 1.2; letter-spacing: -.015em; }
+.flagship-summary { max-width: 44em; margin: 0 0 1.75rem; font-size: 16.5px; line-height: 1.6; }
+.flagship-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; list-style: none; margin: 0 0 1.75rem; padding: 1.25rem 0 0; border-top: 1px solid var(--line); color: var(--body-secondary); }
+.step-label { display: block; margin-bottom: .375rem; font-weight: 700; color: var(--ink); }
+.flagship .tags { margin-top: 0; }
+#work .section-heading { margin-bottom: 32px; }
+.contact-section .section-intro a { color: var(--ink); text-decoration-color: var(--accent); text-decoration-thickness: 2px; overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  .flagship { padding: 22px 20px 0; box-shadow: 4px 4px 0 var(--accent); }
+  .flagship-summary { font-size: 15px; }
+  .flagship-steps { grid-template-columns: 1fr; gap: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .flagship { transition: none; } .flagship:is(:hover, :focus-visible) { transform: none; } }
