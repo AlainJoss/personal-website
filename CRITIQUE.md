@@ -548,33 +548,84 @@ the repo. `npm run build` passes (3 pages). Still not seen in a browser: none is
 **6. This file**
 - The stale lines saying "research and industry" was back or pending are corrected.
 
+# Round 6 changes
+
+Six precise edits from Alain's brief. Layout, spacing, card style and order, hero structure,
+contact, hover and stretched-link behaviour and all links are untouched.
+
+**1. Spelling: XamFlow**
+- "SamFlow" is replaced by "XamFlow" in `src/data/projects.ts` and throughout this file
+  (including the round 5 notes, so the wrong spelling is nowhere in the repo). The README never
+  contained it. The spelling TODO in `projects.ts` is removed. Why: Alain confirmed the name.
+
+**2. Company name: MAN Energy Solutions**
+- The heat pump card now says "MAN Energy Solutions". That card was the only place in `src`
+  that named the company. The company-name TODO in `projects.ts` is removed. Why: confirmed.
+- The round 5 notes above still quote the old card text with "MAN"; they are a record of what
+  the card said then.
+
+**3. Heat pump card: two sentences, no Elenir**
+- Summary line unchanged: "A prototype controller that optimizes large-scale heat pump
+  operation."
+- Detail is now one sentence: "I built the ML pipeline behind the first MVP we showed the jury,
+  which won first place in December 2024 and led to a presentation at MAN Energy Solutions in
+  Hardbrücke." Why: the chain is explicit (pipeline, MVP shown to the jury, first place,
+  presentation), and the card is about Alain's part. Elenir and the teammates are gone.
+- Polish against the brief's draft: a relative clause instead of the semicolon, and "December
+  2024" written out instead of "(Dec 2024)". Same facts.
+
+**4. About: master's first again**
+- The first paragraph is word for word the round 4 version (master's, then bachelor's, then
+  "I work as a data scientist and machine learning engineer."). Paragraphs two and three are
+  round 5's, unchanged.
+
+**5. Hero: no double "SLF"**
+- "like the pipeline on SLF’s servers" becomes "like the micro-CT pipeline I built". Same
+  length (34 characters each). Nothing else in the hero changed.
+- Why not the suggested "like the snow pipeline I built there": the next sentence starts "That
+  has taken me from snow research at SLF", so "snow" would sit twice within ten words, and
+  "there" would point at SLF before SLF has been named. "micro-CT" avoids both and matches the
+  title of the first card, so the reader finds the pipeline directly below.
+
+**6. Food web card: tighter**
+- Sentence 1: "I contributed validation, analysis and visualization to a species-level metaweb
+  dataset for Switzerland."
+- Sentence 2: "I also developed a node-removal algorithm and the simulations that assess food
+  web robustness under species and habitat loss. Co-author of two papers in Nature Portfolio
+  journals."
+- Why: the two sentences no longer both open with "For a". 40 words instead of 48; dropped
+  "For a second study", "for directed graphs" and "published". "contributed" is kept so the
+  card does not claim the whole dataset.
+- Hover, stretched link and both links (Communications Biology primary, Scientific Data
+  secondary) are untouched.
+
 # For Alain to confirm
 
-1. **"XamFlow" spelling is unconfirmed.** It is not in the CV or the repo; written as in the
-   brief. There is a TODO in `projects.ts`.
-2. **"MAN": the exact company name.** Written as "MAN" as instructed. TODO in `projects.ts`.
-3. **"and that led to presenting to MAN".** I read "that" as the showcase and the win together.
-   Correct the sentence if the presentation followed from something more specific.
+1. **Hero wording.** I used "like the micro-CT pipeline I built" instead of the suggested
+   "like the snow pipeline I built there" (reason above). One-line swap in `index.astro` if he
+   prefers his wording.
+2. **"we showed the jury".** The card now says "we" for the team, as in the brief's draft.
 
-# Still weak / for round 6
+# Still weak / for round 7
 
-1. **Five rounds, never seen rendered.** Check in a browser: the food web card hover and
-   keyboard focus, and its footer (two journal names side by side) next to the thesis footer
-   (label left, arrow right).
-2. **"XamFlow" is unexplained.** A reader outside SLF does not know what it is. A few words
+1. **Six rounds, never seen rendered.** Check in a browser: the heat pump card is now shorter
+   than its neighbours, and the food web card hover, keyboard focus and footer.
+2. **The hero no longer says the pipeline runs on SLF's servers.** That production proof now
+   lives only on the first card.
+3. **"XamFlow" is unexplained.** A reader outside SLF does not know what it is. A few words
    from Alain (what kind of system it is) would make the line stronger.
-3. **Text on the food web card can no longer be selected with the mouse**, because the overlay
-   covers it. That is the cost of the stretched-link pattern.
-4. **"SLF" now appears in two consecutive hero sentences** ("the pipeline on SLF's servers",
-   then "snow research at SLF"). The second chunk was approved, so I left it.
-5. **The first card on the page has no link** (nor has the second). The CV has a LinkedIn post
-   for the Energy Now win and a link to elenir.ch, if Alain wants them public.
-6. **The paper in preparation** could become a line on the SLF card once it can be named.
-7. **The thesis card has no result and no number**, and is now last. TODO is in `projects.ts`.
-8. **"From raw data to production"** still gains most from the finance app and the thesis demo
+4. **"micro-CT" in the hero is jargon** for a reader outside research; the card below explains
+   it ("micro-CT scans of snow").
+5. **Text on the food web card cannot be selected with the mouse**, because the overlay covers
+   it. That is the cost of the stretched-link pattern.
+6. **The first two cards have no link.** The CV has a LinkedIn post for the Energy Now win, if
+   Alain wants it public.
+7. **The paper in preparation** could become a line on the SLF card once it can be named.
+8. **The thesis card has no result and no number**, and is last. TODO is in `projects.ts`.
+9. **"From raw data to production"** still gains most from the finance app and the thesis demo
    going live. The Finance app slot is ready in `projects.ts`.
-9. **About carries no competition dates.** Adding "April 2024" and "December 2024" would cost
-   a few words.
-10. **Carried over:** the datathon repository from the CV is not linked; no stack named; GitHub
+10. **About carries no competition dates.** Adding "April 2024" and "December 2024" would cost
+    a few words.
+11. **Carried over:** the datathon repository from the CV is not linked; no stack named; GitHub
     and LinkedIn URLs unverified; no `og:image`; `package.json` and `wrangler.jsonc` still named
     `project-portfolio`; `theme-dark.css` not wired up.
