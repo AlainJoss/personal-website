@@ -283,3 +283,120 @@ Alain's decisions for this round were given up front; this section records what 
    shorter.
 10. **Housekeeping:** `package.json` and `wrangler.jsonc` are still named `project-portfolio`;
     `theme-dark.css` is not wired to `prefers-color-scheme` and has a stale variable.
+
+---
+
+# Round 3 changes
+
+Facts were taken only from the repo and from Alain's CV source (read as a reference, not added
+to the repo). Card layout, card style and section spacing were left as they were in round 2.
+
+**Hero**
+- Removed the "Full stack means data pipelines, databases, machine learning models, and the
+  cloud services that run and monitor them." line. Why: Alain's decision, and neither source
+  backs databases, cloud services or monitoring.
+- Headline and subline unchanged.
+- The one long chained sentence is now four short ones. "I'm Alain, based in Zürich. I ship what
+  I build." stands alone, then three sentences that each start from what he built (the micro-CT
+  pipeline, the ML pipeline for the heat pump prototype, the graph algorithm and simulations
+  behind the Communications Biology study). No job titles in the hero.
+- "I work across research and industry" was dropped. Why: the CV lists research assistant and
+  teaching assistant roles, a thesis and two competitions, and no industry position, so the
+  page could not back "industry". If there is industry work that is not in the CV, it can go
+  back in with one concrete example.
+- Meta and og description: "databases" and "the cloud services that run and monitor them" were
+  replaced by "data pipelines, machine learning models and simulations, and ships what he
+  builds", for the same reason. "Machine learning engineer" is still in it.
+
+**Headline backing (Feedback's point)**
+- What the sources support, and where it now shows:
+  - Scale: the SLF pipeline segments micro-CT scans of up to 100 GB (hero and card).
+  - End to end: at WSL he worked on dataset collection, validation, analysis and visualization
+    for the Swiss metaweb (Scientific Data), and on the algorithm and simulations for the
+    Communications Biology paper. The food web card now says both, and its summary reads "from
+    data collection to two published papers". Before, the data side was not on the page at all.
+  - Reproducibility: he organized "Navigating Coding Nightmares", a workshop on reproducible
+    data pipelines, at SLF. This replaces the SLF detail line that only restated the summary.
+  - Shipped and judged: the heat pump prototype won first place in December 2024 and two team
+    members are developing it into Elenir. The card now states the result and the date.
+- **What the sources do not support: any production claim.** Nothing in the CV or the repo
+  says a system was deployed, run in production, used by named users, or monitored. The heat
+  pump controller is a prototype; the SLF pipeline is described as developed, with no statement
+  about who runs it or how often; the thesis is research. So no "production", "deployed" or
+  "in use" wording was added to any card. The subline "From raw data to production systems."
+  was kept because the brief says so, but it is still ahead of the evidence on the page. The
+  Finance app is the obvious place to close that gap.
+- Hidden Finance app slot: a commented-out entry at the end of the `projects` array in
+  `src/data/projects.ts`, with a TODO saying it goes live around Dec 31 and that Alain supplies
+  the content. It is a comment, so it cannot render; the built page has four cards.
+
+**Thesis card**
+- TODO comment on the thesis entry in `projects.ts` for a one-sentence result and one number,
+  both to come from Alain. Nothing was invented and the card text is unchanged.
+
+**Hero buttons row**
+- "Email me" button, then GitHub and LinkedIn as plain bold text links with no underline, each
+  with the ↗ used on the cards. The arrow turns accent-coloured on hover and focus.
+- The Email button carries the same ↗ (also in Contact and on the 404 page, so every Email
+  button looks the same). `.button` gained a gap for it; nothing else about the button changed.
+- GitHub and LinkedIn were removed from the Contact section, so each appears once. URLs are the
+  ones already in the repo.
+
+**About**
+- Starts with the master's degree. "Based in Zürich" is no longer repeated.
+- "Machine learning engineer" kept, in the first paragraph.
+- Teaching line corrected to what the CV says: teaching assistant for the course Data Science
+  for Environmental Systems at ETH Zurich, where he led tutorials and developed projects.
+  Before, it read as if he had taught the subject.
+- One CV item added: second place in the UBS Challenge at a 24-hour datathon hosted by the ETH
+  Analytics Club in April 2024, with an anomaly detector built on social media data. The other
+  new CV item, the SLF workshop, went on the SLF card instead, to keep About to three short
+  paragraphs.
+
+**Contact**
+- The spelled-out address and "CV on request." are gone.
+- New copy: "Working on something with data in it? Whether it's a collaboration, a project, or
+  just a question, I'd be glad to hear about it." Then one "Email me" button.
+- Email buttons on the home page: one in the hero, one in Contact.
+- On the research: one web search for how personal and freelancer sites word this section. It
+  returned general advice (a line or two of plain, low-jargon copy before the call to action)
+  and no lines worth borrowing, so the three phrasings are written from that advice, not
+  adapted from specific sites.
+
+**Alternative contact phrasings (pick one, or keep the current one)**
+1. "Got a project, an idea for a collaboration, or a data problem you keep circling? Send me a
+   few lines. No brief needed."
+2. "If you think we could build something together, or you just want to talk data, my inbox is
+   open."
+
+**Verification**
+- `npm run build` passes (3 pages). Checked in the built HTML: four cards, no "Finance app", no
+  "CV on request", no "Full stack means", the address only inside `mailto:` links.
+- Still not seen in a browser: none is installed here. The new hero row and the longer food web
+  card have not been looked at rendered.
+
+# Still weak / for round 4
+
+1. **The subline promises production systems and the page shows none.** See "Headline backing".
+   Either the Finance app card supplies it, or Alain names a system that was deployed or used
+   (who used it, for what, since when), or the subline changes.
+2. **Three rounds, never seen rendered.** Check the hero row on a phone (button plus two links
+   may wrap), and the 2 × 2 grid now that the food web card is clearly the longest.
+3. **The thesis card has no result and no number.** TODO is in `projects.ts`.
+4. **"I ship what I build" has no linked proof for two of three hero sentences.** The SLF
+   pipeline and the heat pump controller still have no link. The CV has a LinkedIn post for the
+   Energy Now win and a link to elenir.ch; both could go on the card if Alain wants them public.
+5. **The Scientific Data paper has a URL in the CV** but the food web card can only link to one
+   place, because the whole card is the link. Linking both papers needs a change to the card,
+   which was out of bounds this round.
+6. **The datathon result is only a sentence in About.** The CV has a GitHub repository for it;
+   it could be a fifth card, or the Finance app can take that slot.
+7. **Was the SLF pipeline used after he built it?** One sentence on who runs it and on how many
+   scans would turn "built" into "in use". Needs Alain's input.
+8. **The three hero sentences all open with "I've built".** Deliberate, to match the phrase he
+   likes, but worth reading aloud once.
+9. **No stack named anywhere.** The CV lists one (Python, PyTorch, scikit-learn, Polars, xarray,
+   Zarr, Docker and more); it was not part of this round's brief.
+10. **GitHub and LinkedIn URLs are still unverified** and are now on the first screen.
+11. **Carried over:** no `og:image`; `package.json` and `wrangler.jsonc` are still named
+    `project-portfolio`; `theme-dark.css` is not wired up and has a stale variable.
