@@ -494,7 +494,7 @@ section, layout, spacing and card style are unchanged. Sources: the CV, Alain's 
 the repo. `npm run build` passes (3 pages). Still not seen in a browser: none is installed here.
 
 **1. Production proof on two cards**
-- Micro-CT card: "Built for large-scale scientific data." is replaced by "It runs inside SamFlow
+- Micro-CT card: "Built for large-scale scientific data." is replaced by "It runs inside XamFlow
   on SLF's servers, where it takes micro-CT samples through every step." Why: the old line
   said nothing a reader could check; the new one says where the pipeline runs, which is what
   backs "From raw data to production."
@@ -509,7 +509,7 @@ the repo. `npm run build` passes (3 pages). Still not seen in a browser: none is
 
 **2. Hero**
 - "to something other people can run" now ends ", like the pipeline on SLF's servers." No new
-  sentence, 7 words added. SamFlow is not named in the hero. Nothing else in the hero changed.
+  sentence, 7 words added. XamFlow is not named in the hero. Nothing else in the hero changed.
 
 **3. Card order**
 - Now: micro-CT pipeline, heat pump controller, food web papers, thesis. Why: strongest proof
@@ -550,7 +550,7 @@ the repo. `npm run build` passes (3 pages). Still not seen in a browser: none is
 
 # For Alain to confirm
 
-1. **"SamFlow" spelling is unconfirmed.** It is not in the CV or the repo; written as in the
+1. **"XamFlow" spelling is unconfirmed.** It is not in the CV or the repo; written as in the
    brief. There is a TODO in `projects.ts`.
 2. **"MAN": the exact company name.** Written as "MAN" as instructed. TODO in `projects.ts`.
 3. **"and that led to presenting to MAN".** I read "that" as the showcase and the win together.
@@ -561,7 +561,7 @@ the repo. `npm run build` passes (3 pages). Still not seen in a browser: none is
 1. **Five rounds, never seen rendered.** Check in a browser: the food web card hover and
    keyboard focus, and its footer (two journal names side by side) next to the thesis footer
    (label left, arrow right).
-2. **"SamFlow" is unexplained.** A reader outside SLF does not know what it is. A few words
+2. **"XamFlow" is unexplained.** A reader outside SLF does not know what it is. A few words
    from Alain (what kind of system it is) would make the line stronger.
 3. **Text on the food web card can no longer be selected with the mouse**, because the overlay
    covers it. That is the cost of the stretched-link pattern.

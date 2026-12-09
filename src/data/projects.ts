@@ -25,8 +25,7 @@ export const projects: Project[] = [
     context: 'SLF – research assistant',
     title: 'Snow micro-CT pipeline',
     description: 'A pipeline that segments micro-CT scans of snow up to 100 GB.',
-    // TODO(Alain): confirm the spelling "SamFlow". It is not in the CV.
-    detail: 'It runs inside SamFlow on SLF’s servers, where it takes micro-CT samples through every step.',
+    detail: 'It runs inside XamFlow on SLF’s servers, where it takes micro-CT samples through every step.',
     tags: ['data pipelines', 'segmentation', 'reproducibility'],
   },
   {
