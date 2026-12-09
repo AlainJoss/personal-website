@@ -15,25 +15,26 @@ export type Project = {
   links?: { label: string; href: string }[];
 };
 
-/** Rendered in this order. The thesis stays first. */
+/**
+ * Rendered in this order: strongest production proof first (the pipeline that runs on SLF's
+ * servers, then the prototype that won in front of a jury), then the papers, then the thesis.
+ */
 export const projects: Project[] = [
-  {
-    // TODO(Alain): add a one-sentence result and one number from the thesis, e.g. as
-    // `detail: '...'`. Alain supplies both. Do not invent them.
-    context: 'Master’s thesis – Swiss Data Science Center',
-    title: 'Guided Flow Matching for Extreme Weather Scenarios',
-    description:
-      'Guidance methods that steer a flow-matching-based generative weather model towards a prescribed extreme weather scenario.',
-    tags: ['flow matching', 'ML weather models', 'generative models'],
-    href: 'https://github.com/AlainJoss/guiding-generative-probabilistic-weather-models',
-    linkLabel: 'Thesis repository on GitHub',
-  },
   {
     context: 'SLF – research assistant',
     title: 'Snow micro-CT pipeline',
     description: 'A pipeline that segments micro-CT scans of snow up to 100 GB.',
-    detail: 'Built for large-scale scientific data.',
+    // TODO(Alain): confirm the spelling "SamFlow". It is not in the CV.
+    detail: 'It runs inside SamFlow on SLF’s servers, where it takes micro-CT samples through every step.',
     tags: ['data pipelines', 'segmentation', 'reproducibility'],
+  },
+  {
+    context: 'ETH Energy Now Challenge – 1st place',
+    title: 'Heat pump controller',
+    description: 'A prototype controller that optimizes large-scale heat pump operation.',
+    // TODO(Alain): confirm the exact company name behind "MAN".
+    detail: 'I built the ML pipeline, the first MVP the team showcased in front of the jury. The team won first place in December 2024, and that led to presenting to MAN at Hardbrücke. Two team members are now developing the prototype into the startup Elenir.',
+    tags: ['ml pipeline', 'energy'],
   },
   {
     context: 'WSL – research assistant',
@@ -47,11 +48,15 @@ export const projects: Project[] = [
     ],
   },
   {
-    context: 'ETH Energy Now Challenge – 1st place',
-    title: 'Heat pump controller',
-    description: 'A prototype controller that optimizes large-scale heat pump operation.',
-    detail: 'I built the ML pipeline. The prototype won first place in December 2024, and two team members are now developing it into the startup Elenir.',
-    tags: ['ml pipeline', 'energy'],
+    // TODO(Alain): add a one-sentence result and one number from the thesis, e.g. as
+    // `detail: '...'`. Alain supplies both. Do not invent them.
+    context: 'Master’s thesis – Swiss Data Science Center',
+    title: 'Guided Flow Matching for Extreme Weather Scenarios',
+    description:
+      'Guidance methods that steer a flow-matching-based generative weather model towards a prescribed extreme weather scenario.',
+    tags: ['flow matching', 'ML weather models', 'generative models'],
+    href: 'https://github.com/AlainJoss/guiding-generative-probabilistic-weather-models',
+    linkLabel: 'Thesis repository on GitHub',
   },
   // TODO(Alain): Finance app. Goes live around Dec 31. Alain supplies the content.
   // Hidden slot: keep it commented out until then, so it does not render.
