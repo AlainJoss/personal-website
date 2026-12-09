@@ -8,6 +8,11 @@ export type Project = {
   href?: string;
   /** Footer label. Only shown for cards that link somewhere. */
   linkLabel?: string;
+  /**
+   * For a card that points to more than one place. Leave `href` unset: the card is then
+   * not a link itself, and these render as separate links in the footer.
+   */
+  links?: { label: string; href: string }[];
 };
 
 /** Rendered in this order. The thesis stays first. */
@@ -32,12 +37,14 @@ export const projects: Project[] = [
   },
   {
     context: 'WSL – research assistant',
-    title: 'Food web resilience',
-    description: 'How species loss disrupts ecological networks, from data collection to two published papers.',
-    detail: 'Contributed to the collection, validation, analysis and visualization of a species-level metaweb for Switzerland, published in Scientific Data. Developed a node-removal algorithm for directed graphs and simulations to assess food-web robustness under species and habitat loss, published in Communications Biology. Co-author of both papers.',
-    tags: ['data collection', 'graph algorithms', 'simulation'],
-    href: 'https://www.nature.com/articles/s42003-025-08396-y',
-    linkLabel: 'Read the Communications Biology paper',
+    title: 'Food web research',
+    description: 'For a species-level metaweb dataset for Switzerland, I contributed to validation, analysis and visualization.',
+    detail: 'For a second study, I developed a node-removal algorithm for directed graphs and the simulations that assess food web robustness under species and habitat loss. Co-author of two papers published in Nature Portfolio journals.',
+    tags: ['data validation', 'graph algorithms', 'simulation'],
+    links: [
+      { label: 'Dataset paper', href: 'https://www.nature.com/articles/s41597-025-05487-7' },
+      { label: 'Simulation paper', href: 'https://www.nature.com/articles/s42003-025-08396-y' },
+    ],
   },
   {
     context: 'ETH Energy Now Challenge – 1st place',

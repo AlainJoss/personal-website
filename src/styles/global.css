@@ -147,6 +147,11 @@ h1 { font-size: var(--text-2xl); font-weight: 700; line-height: var(--leading-ti
 .tags { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; padding: 0; margin-top: auto; }
 .tags li { border: 1px solid var(--line); border-radius: var(--radius-pill); padding: 0 var(--space-2); font-size: var(--text-xs); letter-spacing: .04em; color: var(--muted); }
 .card-link { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); font-size: var(--text-sm); font-weight: 700; }
+/* Footer of a card with several links. The card itself is not a link, so it does not lift;
+   each link shows the accent arrow on hover instead, like the plain links in Contact. */
+.card-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); font-size: var(--text-sm); font-weight: 700; }
+.card-links a { display: inline-flex; align-items: baseline; gap: var(--space-2); text-decoration: none; }
+.card-links a:hover span, .card-links a:focus-visible span { color: var(--accent); }
 
 a.card:hover, a.card:focus-visible, .button:hover, .button:focus-visible { transform: var(--lift); box-shadow: var(--lift-shadow); }
 

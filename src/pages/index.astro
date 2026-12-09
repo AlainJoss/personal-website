@@ -55,6 +55,7 @@ const email = 'alain.joss.1998@gmail.com';
                 {project.detail && <p class="card-detail">{project.detail}</p>}
                 <ul class="tags" aria-label="Topics">{project.tags.map(tag => <li>{tag}</li>)}</ul>
                 {project.href && <div class="card-link">{project.linkLabel}<span aria-hidden="true">↗</span></div>}
+                {project.links && <div class="card-links">{project.links.map(link => <a href={link.href}>{link.label}<span aria-hidden="true">↗</span></a>)}</div>}
               </Card>
               );
             })}
