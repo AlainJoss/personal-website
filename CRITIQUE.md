@@ -416,6 +416,7 @@ repo. `npm run build` passes (3 pages). Still not seen in a browser: none is ins
   longer paragraph is two sentences of prose: how he works, then where that has taken him.
 - "I work across research and industry" is back, by Alain's decision. A client confirmation is
   pending; he removes it if it falls through.
+- Later removed again, by Alain's later decision: the hero paragraph now starts "I like to take a problem the whole way". He adds industry work when real projects come in.
 - GitHub and LinkedIn are no longer in the hero. Only the Email button with its arrow.
 
 **Food web card, now about both papers**
