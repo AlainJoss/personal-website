@@ -32,7 +32,7 @@ export const projects: Project[] = [
     context: 'ETH Energy Now Challenge – 1st place',
     title: 'Heat pump controller',
     description: 'A prototype controller that optimizes large-scale heat pump operation.',
-    detail: 'I built the ML pipeline behind the first MVP we showed the jury. It won first place in December 2024 and led to a presentation at MAN Energy Solutions in Hardbrücke.',
+    detail: 'I built the ML pipeline behind our first MVP. Our team won first place in December 2024, which led to a presentation at MAN Energy Solutions in Hardbrücke.',
     tags: ['ml pipeline', 'energy'],
   },
   {
