@@ -2,11 +2,9 @@
 import { thesis, projects, forecasting } from '../data/projects';
 import '../styles/global.css';
 const entries = forecasting ? [...projects, forecasting] : projects;
-const title = 'Alain Joss — Machine learning engineer';
-const description = 'Machine learning engineer in Zürich. Master’s thesis at the Swiss Data Science Center on guided flow matching for extreme weather scenarios. Scientific data pipelines at SLF and WSL.';
+const title = 'Alain Joss – Full-stack data scientist';
+const description = 'Alain Joss is a full-stack data scientist and machine learning engineer in Zürich. He builds data pipelines, databases, machine learning models, and the cloud services that run and monitor them.';
 const email = 'alain.joss.1998@gmail.com';
-// TODO: add Alain’s CV at public/cv.pdf. Every CV button uses this path and 404s until the file exists.
-const cvHref = '/cv.pdf';
 ---
 <!doctype html>
 <html lang="en">
@@ -28,19 +26,19 @@ const cvHref = '/cv.pdf';
     <div class="shell">
       <div class="header-backdrop">
       <header class="masthead">
-        <a class="wordmark" href="#top">alain joss</a>
+        <a class="wordmark" href="#top">Alain Joss</a>
         <nav aria-label="Main navigation"><a href="#thesis">Thesis</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
       </header>
       </div>
       <main>
         <section id="top" class="intro featured" aria-labelledby="heading">
-          <h1 id="heading"><span>Machine learning engineer.</span><span>Generative models and data pipelines for science.</span></h1>
+          <h1 id="heading">Full-stack data scientist.</h1>
+          <p class="subline">From raw data to production systems.</p>
           <div class="featured-intro">
-            <p>I’m Alain. For my master’s thesis at the Swiss Data Science Center, I developed guidance methods that steer flow-matching weather models towards extreme scenarios.</p>
-            <p>MSc in Data Science, University of Zürich, 2026. Research assistant at SLF and WSL, first place at the ETH Energy Now Challenge. I’m looking for an ML engineering role at a startup.</p>
+            <p>Full stack means data pipelines, databases, machine learning models, and the cloud services that run and monitor them.</p>
+            <p>I’m Alain, based in Zürich. I work across research and industry and ship what I build: a pipeline at SLF that segments micro-CT scans of up to 100 GB, the machine learning pipeline for a heat pump controller prototype that won the ETH Energy Now Challenge, and research at WSL that led to two co-authored papers.</p>
           </div>
           <div class="cta-row">
-            <a class="contact-cta" href={cvHref}>CV ↗</a>
             <a class="contact-secondary" href={`mailto:${email}`}>Email me</a>
           </div>
         </section>
@@ -77,18 +75,18 @@ const cvHref = '/cv.pdf';
         <section id="about" class="page-section" aria-labelledby="about-heading">
           <h2 class="section-heading" id="about-heading">About</h2>
           <div class="about-copy">
-            <p>I’m based in Zürich. I hold a master’s degree in Data Science from the University of Zürich (2026) and a bachelor’s degree in Business Administration with a minor in Computer Science from the University of Bern.</p>
-            <p>My experience includes research at SLF and WSL, from large-scale scientific data pipelines to ecological network simulations, and teaching Data Science for Environmental Systems at ETH Zurich.</p>
+            <p>I’m a data scientist and machine learning engineer based in Zürich. I hold a master’s degree in Data Science from the University of Zürich (2026) and a bachelor’s degree in Business Administration with a minor in Computer Science from the University of Bern.</p>
+            <p>As a research assistant I built large-scale scientific data pipelines at SLF and ecological network simulations at WSL, and I taught Data Science for Environmental Systems as a teaching assistant at ETH Zurich. I wrote my master’s thesis at the Swiss Data Science Center.</p>
           </div>
         </section>
         <section id="contact" class="page-section contact-section" aria-labelledby="contact-heading">
           <h2 class="section-heading" id="contact-heading">Contact</h2>
-          <p class="section-intro">Email is the best way to reach me: <a href={`mailto:${email}`}>{email}</a></p>
+          <p class="section-intro">Write to me directly about a project, a collaboration or anything on this page: <a href={`mailto:${email}`}>{email}</a></p>
           <div class="cta-row">
-            <a class="contact-cta" href={cvHref}>CV ↗</a>
-            <a class="contact-secondary" href="https://github.com/alainjoss">GitHub ↗</a>
-            <a class="contact-secondary" href="https://linkedin.com/in/alainjoss">LinkedIn ↗</a>
+            <a class="contact-secondary" href={`mailto:${email}`}>Email me</a>
           </div>
+          <p class="contact-note">CV on request.</p>
+          <p class="contact-note"><a href="https://github.com/alainjoss">GitHub</a> – <a href="https://linkedin.com/in/alainjoss">LinkedIn</a></p>
         </section>
       </main>
     </div>

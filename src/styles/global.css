@@ -270,3 +270,6 @@ footer a { text-decoration: none; }
   .flagship-steps { grid-template-columns: 1fr; gap: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) { .flagship { transition: none; } .flagship:is(:hover, :focus-visible) { transform: none; } }
+.subline { margin: 0 0 1.5rem; font-size: 1.25rem; font-weight: 700; }
+.featured h1 { margin-bottom: .5rem; }
+.contact-note { margin: 1rem 0 0; color: var(--body-secondary); }

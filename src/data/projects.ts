@@ -12,7 +12,7 @@ export type Project = {
 
 /** The flagship. Rendered on its own, above everything else. */
 export const thesis = {
-  context: 'Master’s thesis · Swiss Data Science Center',
+  context: 'Master’s thesis – Swiss Data Science Center',
   title: 'Guided Flow Matching for Extreme Weather Scenarios',
   description:
     'Guidance methods that steer a flow-matching-based generative weather model towards a prescribed extreme weather scenario.',
@@ -28,14 +28,14 @@ export const thesis = {
 
 export const projects: Project[] = [
   {
-    context: 'SLF · research assistant',
+    context: 'SLF – research assistant',
     title: 'Snow micro-CT pipeline',
     description: 'A pipeline that segments micro-CT scans of snow up to 100 GB.',
     detail: 'Large-scale scientific data processing, built as a research assistant at SLF.',
     tags: ['data pipelines', 'segmentation'],
   },
   {
-    context: 'WSL · research assistant',
+    context: 'WSL – research assistant',
     title: 'Food web resilience',
     description: 'How species loss disrupts ecological networks.',
     detail: 'Developed a node-removal algorithm and simulations to assess food-web robustness under species and habitat loss. Co-author of two papers, in Communications Biology and Scientific Data.',
@@ -44,7 +44,7 @@ export const projects: Project[] = [
     linkLabel: 'Read the Communications Biology paper',
   },
   {
-    context: 'ETH Energy Now Challenge · 1st place',
+    context: 'ETH Energy Now Challenge – 1st place',
     title: 'Heat pump controller',
     description: 'A prototype controller that optimizes large-scale heat pump operation.',
     detail: 'I built the ML pipeline. Two team members are now developing the prototype into the startup Elenir.',

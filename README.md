@@ -21,7 +21,7 @@ Set your desired Worker name in `wrangler.jsonc` before deployment. For Cloudfla
 
 ## Content
 
-Edit `src/data/projects.ts` to update the thesis block (`thesis`), the card content (`projects`) and external links. The CV button links to `/cv.pdf`: add the file at `public/cv.pdf` (not in the repo yet). The forecasting project is hidden until it has content. Replace `forecasting: Project | null = null` with a project object to populate it.
+Edit `src/data/projects.ts` to update the thesis block (`thesis`), the card content (`projects`) and external links. The forecasting project is hidden until it has content. Replace `forecasting: Project | null = null` with a project object to populate it.
 
 Edit the color variables and layout in `src/styles/global.css`.
 
@@ -34,4 +34,4 @@ import '../styles/global.css';
 import '../styles/theme-dark.css';
 ```
 
-Also change the `theme-color` meta tags to `#292720`. Remove the optional import and restore `theme-color` to `#eadbbc` to return to the original light palette.
+Also change the `theme-color` meta tags to `#292720`. Remove the optional import and restore `theme-color` to `#f2efe7` to return to the original light palette.
