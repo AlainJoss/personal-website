@@ -400,3 +400,88 @@ to the repo). Card layout, card style and section spacing were left as they were
 10. **GitHub and LinkedIn URLs are still unverified** and are now on the first screen.
 11. **Carried over:** no `og:image`; `package.json` and `wrangler.jsonc` are still named
     `project-portfolio`; `theme-dark.css` is not wired up and has a stale variable.
+
+# Round 4 changes
+
+Layout, spacing and card style are unchanged from round 3. All copy comes from the CV and the
+repo. `npm run build` passes (3 pages). Still not seen in a browser: none is installed here.
+
+**Subline**
+- Now "From raw data to production." The headline stays. Alain plans to ship the finance app
+  and the thesis demo on his VMs within about a month, which backs the claim.
+
+**Hero**
+- Back to the round-2 rhythm: one short line, one longer paragraph, then the Email button.
+- The three "I've built ..." sentences and the "snow of up to 100 GB" phrasing are gone. The
+  longer paragraph is two sentences of prose: how he works, then where that has taken him.
+- "I work across research and industry" is back, by Alain's decision. A client confirmation is
+  pending; he removes it if it falls through.
+- GitHub and LinkedIn are no longer in the hero. Only the Email button with its arrow.
+
+**Food web card, now about both papers**
+- Fixed the contribution: validation, analysis and visualization of the metaweb dataset. Data
+  collection is no longer claimed anywhere, including the tags ("data validation" replaces
+  "data collection").
+- Two sentences, one per paper, then "Co-author of two papers published in Nature Portfolio
+  journals."
+- Title changed from "Food web resilience" to "Food web research", because the dataset paper is
+  not about resilience.
+- Both papers are linked: "Dataset paper" (Scientific Data, URL from the CV) and "Simulation
+  paper" (Communications Biology). Two identical "Read the paper" labels would have been
+  indistinguishable, so the labels say which is which without naming the journals.
+- How: a card can now carry a `links` list in `projects.ts`. Such a card renders as an
+  `<article>` with two separate anchors in the footer, because a link cannot contain links. The
+  card looks the same at rest. What differs: the whole card is no longer clickable and does not
+  lift on hover; each footer link turns its arrow accent-coloured on hover, like the plain
+  links in Contact. The footer links sit side by side on the left instead of one label with
+  the arrow pushed to the right edge.
+
+**Micro-CT card**
+- "Navigating Coding Nightmares" removed. The card detail is now just "Built for large-scale
+  scientific data."
+
+**About**
+- First paragraph untouched, word for word.
+- The rest is told in order instead of listed: WSL between the two degrees (the CV dates put it
+  between the bachelor's and the start of the master's) and the two papers that came out of it,
+  then the master's years (teaching at ETH, SLF, the thesis at the Swiss Data Science Center).
+- A last paragraph for personality: the SLF workshop Navigating Coding Nightmares, and the two
+  competitions (second in the UBS Challenge at the 24-hour datathon, first at the ETH Energy
+  Now Challenge).
+- "Machine learning engineer" stays, in the untouched first paragraph.
+
+**Contact**
+- Copy is Alain's pick, unpolished: "Got a project, an idea for a collaboration, or a data
+  problem you keep circling? Send me a few lines." No "No brief needed".
+- One Email button, with GitHub and LinkedIn beside it as plain links. This is now the only
+  place those two links appear.
+
+**Kept as they were**
+- The thesis TODO for the result sentence and number. Nothing invented.
+- The hidden, commented-out Finance app slot.
+
+# Still weak / for round 5
+
+1. **Four rounds, never seen rendered.** Look at the food web card footer (two links side by
+   side) next to the thesis card footer (label left, arrow right), and at the Contact row on a
+   phone, where the button plus two links may wrap.
+2. **Three sentences are my reading, not CV facts.** Alain should confirm or cut each: "I like
+   to take a problem the whole way" (hero), "The environmental sciences stayed with me through
+   the master's" and "I care about code that other people can rerun" / "I like building against
+   the clock" (About).
+3. **"From raw data to production" and "research and industry" are both promises for now.** The
+   first needs the finance app and the thesis demo live, the second the client confirmation.
+   The Finance app slot is ready in `projects.ts`.
+4. **The hero no longer names the SLF pipeline's scale or the papers.** That was the price of
+   not reading like a list. The cards carry those details.
+5. **The food web card is the only card that is not one big link.** If the mixed behaviour
+   bothers Alain, the alternative is to make every card an article with footer links.
+6. **The thesis card has no result and no number.** TODO is in `projects.ts`.
+7. **The SLF and heat pump cards still have no link.** The CV has a LinkedIn post for the
+   Energy Now win and a link to elenir.ch, if Alain wants them public.
+8. **The datathon's anomaly detector has a GitHub repository in the CV** and is only a clause in
+   About.
+9. **No stack named anywhere.** The CV lists one.
+10. **GitHub and LinkedIn URLs are still unverified.**
+11. **Carried over:** no `og:image`; `package.json` and `wrangler.jsonc` are still named
+    `project-portfolio`; `theme-dark.css` is not wired up and has a stale variable.
