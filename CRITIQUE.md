@@ -89,3 +89,98 @@ and the primary button is a dead link.
 - CV as the filled primary button, contact as the outlined secondary: right hierarchy.
 - Removing the half-built product cards was the right call.
 - The paper styling was left alone.
+
+---
+
+# Changes made
+
+Each item names the critique point it answers.
+
+**Hero (§1, §5)**
+- Three paragraphs (about 110 words) cut to two short ones (about 50 words). The first says what
+  he built for the thesis; the second gives the degree, the research assistant work, the Energy
+  Now win and, once, at the end, that he is looking for a startup role.
+- Dropped "Hi, I'm Alain. ML engineer in Zürich." because the `h1` already says it. Replaced
+  "recently completed my master's" with "MSc in Data Science, University of Zürich, 2026".
+- The detail that used to be crammed into hero prose (100 GB, the journals, Elenir) moved into
+  the cards below, where it can be scanned.
+- The secondary hero button is now "Email me" and opens a mail directly, instead of scrolling to
+  a second button at the bottom. Contact is one click from the first screen.
+
+**Thesis as flagship (§2)**
+- New full-width block directly under the hero, the only card with the accent shadow. It is the
+  largest thing on the page after the headline.
+- It carries the real thesis title, "Master's thesis · Swiss Data Science Center" above it, a
+  one-sentence statement of what it is, and three labelled steps (Specify, Guide, Evaluate).
+  All wording is taken from the existing card and hero text; no results or numbers were added.
+- Link label changed from "Explore my master's thesis" to "Thesis repository on GitHub", which
+  is what the link is.
+- Tags: dropped "machine learning", added "generative models" and "weather".
+
+**Other work (§3)**
+- The SLF micro-CT pipeline and the Energy Now controller now have their own cards, so the proof
+  named in the hero exists on the page. They have no links because the repo has none; they
+  render as plain cards with no footer.
+- Each card has a context line (where, in what role). The food-web card now names both journals
+  and its link label says which paper it opens.
+- Removed the redundant "Selected research and tools..." intro and "Selected research"
+  subheading, and the dead `products` section type with its "Products in progress" heading.
+- The grid fits three cards per row on desktop instead of leaving an orphan in a two-column grid.
+
+**Freelance and filler removed (§4)**
+- `<title>` and `og:title`: "Data science & ML engineering" became "Machine learning engineer".
+- Deleted the Approach section and its nav item. It was a consulting pitch with no facts in it.
+- Contact heading "Let's build something useful." became "Contact".
+- About: removed the "curious about systems..." sentence and the "automate repetitive work...
+  mental models" paragraph. What is left is education, research and teaching: two paragraphs
+  of facts that the hero does not already state.
+
+**Contact and CV (§5)**
+- The email address is now visible as text in the contact section, so it can be copied.
+- One email route in the contact section instead of three; GitHub and LinkedIn are buttons next
+  to the CV.
+- The `/cv.pdf` path lives in one constant with one TODO comment. **The file is still missing
+  and the button still 404s.** No PDF was fabricated.
+
+**Navigation, 404, housekeeping (§6)**
+- Nav is now Thesis / Work / About / Contact. "Featured" is gone; the wordmark links to the top.
+  No nav item is underlined while the hero is on screen.
+- 404 page: proper head, "Back to the homepage" and "Email me" buttons instead of "Return to the
+  project index".
+- Added canonical URL and `og:url` (`https://alainjoss.ch/`).
+- README: corrected the "no browser JavaScript" claim and noted where the CV file goes.
+- Removed CSS that belonged to the deleted Approach and project-subsection markup.
+
+**Unchanged on purpose**
+- The headline, the paper palette, the mono type, the card and button styles.
+- `about.astro` still redirects to `/#about`, which still exists.
+- The `forecasting` placeholder in `projects.ts`.
+
+**Verification**
+- `npm run build` passes (3 pages).
+- Not checked in a browser: no browser is installed in this environment. The new flagship block
+  and the three-column grid were written against the existing CSS but have not been seen
+  rendered, on desktop or mobile.
+
+# Still weak / for next round
+
+1. **`public/cv.pdf` does not exist.** The primary button is a dead link. This blocks shipping.
+2. **Nobody has looked at the new layout.** Check the flagship block and the card grid at
+   desktop, tablet and phone widths before deploying.
+3. **The flagship has no result and no picture.** It says what was built, not how well it worked.
+   One number from the thesis and one figure (a generated extreme event next to a reference)
+   would do more than any copy change. Needs Alain's input.
+4. **Two of three "Other work" cards have no link.** SLF pipeline and Energy Now are claims
+   without evidence. A repo, a write-up, the challenge page or an Elenir link would fix it.
+5. **The Scientific Data paper is named but not linked.** The URL is not in the repo.
+6. **The SLF card is thin.** Its detail line mostly restates its summary. Methods, stack or
+   throughput would make it real.
+7. **No social preview image** (`og:image`), so shared links show a bare text card.
+8. **No stack anywhere.** A founder scanning for PyTorch, Python, cluster or cloud experience
+   finds nothing. Add only what the CV supports.
+9. **No availability or start date.** "Looking for a startup role" does not say from when.
+10. **Leftover dead CSS** from older layouts (`.about-page`, `.background-summary`, `.cursor`,
+    `.intro-copy`, `.experience-note`, `footer`), and `package.json` / `wrangler.jsonc` are
+    still named `project-portfolio`.
+11. **The dark palette is not wired up.** `theme-dark.css` exists but nothing follows
+    `prefers-color-scheme`.
