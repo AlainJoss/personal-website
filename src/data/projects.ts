@@ -1,48 +1,73 @@
 export type Project = {
-  section: 'research' | 'products';
+  /** Where and in what role the work was done. Shown above the title. */
+  context: string;
   title: string;
   description: string;
-  detail: string;
+  detail?: string;
   tags: string[];
   href?: string;
-  linkLabel: string;
+  /** Footer label. Only shown for cards that link somewhere. */
+  linkLabel?: string;
+  /**
+   * A second, smaller link for a card that points to two places. Needs `href` and `linkLabel`.
+   * The card is then an article whose title link is stretched over the whole card, and this
+   * link sits above that overlay, so no link is nested inside another.
+   */
+  secondaryLink?: { label: string; href: string };
 };
 
+/**
+ * Rendered in this order: strongest production proof first (the pipeline that runs on SLF's
+ * servers, then the prototype that won in front of a jury), then the papers, then the thesis.
+ */
 export const projects: Project[] = [
   {
-    section: 'research',
-    title: 'Guided weather generation',
-    description: 'Guiding generative weather models towards prescribed scenarios.',
-    detail: 'Developed methods for specifying extreme weather scenarios and guiding model generation with low computational overhead. Evaluated generation settings in my master’s thesis.',
-    tags: ['flow matching', 'machine learning'],
-    href: 'https://github.com/AlainJoss/guiding-generative-probabilistic-weather-models',
-    linkLabel: 'Explore my master’s thesis',
+    context: 'SLF – research assistant',
+    title: 'Snow micro-CT pipeline',
+    description: 'A pipeline that segments micro-CT scans of snow up to 70 GB.',
+    detail: 'It runs inside XamFlow on SLF’s servers and takes each micro-CT sample through the full pipeline.',
+    tags: ['data pipelines', 'segmentation', 'reproducibility'],
   },
   {
-    section: 'research',
-    title: 'Food web resilience',
-    description: 'Understanding how species loss disrupts ecological networks.',
-    detail: 'Developed a node-removal algorithm and simulations to assess food-web robustness under species and habitat loss. Contributed to research published in Communications Biology.',
-    tags: ['graph algorithms', 'simulation'],
+    context: 'ETH Energy Now Challenge – 1st place',
+    title: 'Heat pump controller',
+    description: 'A prototype controller that optimizes large-scale heat pump operation.',
+    detail: 'I built the ML pipeline behind our first MVP. Our team won first place in December 2024, which led to a presentation at MAN Energy Solutions in Hardbrücke.',
+    tags: ['ml pipeline', 'energy'],
+  },
+  {
+    context: 'WSL – research assistant',
+    title: 'Food web robustness',
+    description: 'I contributed validation, analysis and visualization to a species-level metaweb dataset for Switzerland.',
+    detail: 'I then went on to develop a node-removal algorithm, which I used in simulations to assess food web robustness under species and habitat loss. Co-author of two papers in Nature Portfolio journals.',
+    tags: ['data validation', 'graph algorithms', 'simulation'],
     href: 'https://www.nature.com/articles/s42003-025-08396-y',
-    linkLabel: 'Read the paper',
+    linkLabel: 'Communications Biology',
+    secondaryLink: { label: 'Scientific Data', href: 'https://www.nature.com/articles/s41597-025-05487-7' },
   },
   {
-    section: 'products',
-    title: 'numerino',
-    description: 'A workspace for understanding and organizing personal finances.',
-    detail: 'Transaction classification, cash flow and balance tracking, document management, and preparation of Swiss tax declarations.',
-    tags: ['personal finance', 'agents'],
-    linkLabel: 'In development',
+    // TODO(Alain): add a one-sentence result and one number from the thesis, e.g. as
+    // `detail: '...'`. Alain supplies both. Do not invent them.
+    context: 'Master’s thesis – Swiss Data Science Center',
+    title: 'Guided Flow Matching for Extreme Weather Scenarios',
+    description:
+      'Guidance methods that steer a flow-matching-based generative weather model towards a prescribed extreme weather scenario.',
+    detail: 'Developed and evaluated the guidance methods on top of ArchesWeatherGen, an open-source generative weather model.',
+    tags: ['flow matching', 'ML weather models', 'generative models'],
+    href: 'https://github.com/AlainJoss/guiding-generative-probabilistic-weather-models',
+    linkLabel: 'Thesis repository',
   },
-  {
-    section: 'products',
-    title: 'tabulino',
-    description: 'A platform for automating workflows for tabular datasets.',
-    detail: 'From data analysis to machine learning modeling and data pipelines.',
-    tags: ['reproducible science', 'agents'],
-    linkLabel: 'Next in queue',
-  },
+  // TODO(Alain): Finance app. Goes live around Dec 31. Alain supplies the content.
+  // Hidden slot: keep it commented out until then, so it does not render.
+  // {
+  //   context: '',
+  //   title: 'Finance app',
+  //   description: '',
+  //   detail: '',
+  //   tags: [],
+  //   href: '',
+  //   linkLabel: '',
+  // },
 ];
 
 // Add the forecasting project's content and URL here when it is ready.
