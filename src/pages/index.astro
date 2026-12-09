@@ -1,5 +1,5 @@
 ---
-import { thesis, projects, forecasting } from '../data/projects';
+import { projects, forecasting } from '../data/projects';
 import '../styles/global.css';
 const entries = forecasting ? [...projects, forecasting] : projects;
 const title = 'Alain Joss – Full-stack data scientist';
@@ -27,7 +27,7 @@ const email = 'alain.joss.1998@gmail.com';
       <div class="header-backdrop">
       <header class="masthead">
         <a class="wordmark" href="#top">Alain Joss</a>
-        <nav aria-label="Main navigation"><a href="#thesis">Thesis</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+        <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
       </header>
       </div>
       <main>
@@ -39,32 +39,20 @@ const email = 'alain.joss.1998@gmail.com';
             <p>I’m Alain, based in Zürich. I work across research and industry and ship what I build: a pipeline at SLF that segments micro-CT scans of up to 100 GB, the machine learning pipeline for a heat pump controller prototype that won the ETH Energy Now Challenge, and research at WSL that led to two co-authored papers.</p>
           </div>
           <div class="cta-row">
-            <a class="contact-secondary" href={`mailto:${email}`}>Email me</a>
+            <a class="button" href={`mailto:${email}`}>Email me</a>
           </div>
         </section>
-        <section id="thesis" class="page-section" aria-labelledby="thesis-heading">
-          <a class="flagship" href={thesis.href}>
-            <p class="card-context">{thesis.context}</p>
-            <h2 id="thesis-heading">{thesis.title}</h2>
-            <p class="flagship-summary">{thesis.description}</p>
-            <ol class="flagship-steps">
-              {thesis.steps.map(step => <li><span class="step-label">{step.label}</span>{step.text}</li>)}
-            </ol>
-            <ul class="tags" aria-label="Topics">{thesis.tags.map(tag => <li>{tag}</li>)}</ul>
-            <div class="card-link">{thesis.linkLabel}<span aria-hidden="true">↗</span></div>
-          </a>
-        </section>
         <section id="work" class="page-section" aria-labelledby="work-heading">
-          <h2 class="section-heading" id="work-heading">Other work</h2>
+          <h2 class="section-heading" id="work-heading">Work</h2>
           <div class="project-grid">
             {entries.map((project) => {
               const Card = project.href ? 'a' : 'article';
               return (
-              <Card class="project-card" href={project.href}>
+              <Card class="card" href={project.href}>
                 <p class="card-context">{project.context}</p>
                 <h3>{project.title}</h3>
                 <p class="project-summary">{project.description}</p>
-                <p class="project-detail">{project.detail}</p>
+                {project.detail && <p class="project-detail">{project.detail}</p>}
                 <ul class="tags" aria-label="Topics">{project.tags.map(tag => <li>{tag}</li>)}</ul>
                 {project.href && <div class="card-link">{project.linkLabel}<span aria-hidden="true">↗</span></div>}
               </Card>
@@ -83,7 +71,7 @@ const email = 'alain.joss.1998@gmail.com';
           <h2 class="section-heading" id="contact-heading">Contact</h2>
           <p class="section-intro">Write to me directly about a project, a collaboration or anything on this page: <a href={`mailto:${email}`}>{email}</a></p>
           <div class="cta-row">
-            <a class="contact-secondary" href={`mailto:${email}`}>Email me</a>
+            <a class="button" href={`mailto:${email}`}>Email me</a>
           </div>
           <p class="contact-note">CV on request.</p>
           <p class="contact-note"><a href="https://github.com/alainjoss">GitHub</a> – <a href="https://linkedin.com/in/alainjoss">LinkedIn</a></p>

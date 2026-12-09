@@ -3,30 +3,24 @@ export type Project = {
   context: string;
   title: string;
   description: string;
-  detail: string;
+  detail?: string;
   tags: string[];
   href?: string;
   /** Footer label. Only shown for cards that link somewhere. */
   linkLabel?: string;
 };
 
-/** The flagship. Rendered on its own, above everything else. */
-export const thesis = {
-  context: 'Master’s thesis – Swiss Data Science Center',
-  title: 'Guided Flow Matching for Extreme Weather Scenarios',
-  description:
-    'Guidance methods that steer a flow-matching-based generative weather model towards a prescribed extreme weather scenario.',
-  steps: [
-    { label: 'Specify', text: 'Methods for specifying the extreme weather scenario to generate.' },
-    { label: 'Guide', text: 'Guidance of model generation with low computational overhead.' },
-    { label: 'Evaluate', text: 'Evaluation of the guidance methods and generation settings.' },
-  ],
-  tags: ['flow matching', 'generative models', 'weather'],
-  href: 'https://github.com/AlainJoss/guiding-generative-probabilistic-weather-models',
-  linkLabel: 'Thesis repository on GitHub',
-};
-
+/** Rendered in this order. The thesis stays first. */
 export const projects: Project[] = [
+  {
+    context: 'Master’s thesis – Swiss Data Science Center',
+    title: 'Guided Flow Matching for Extreme Weather Scenarios',
+    description:
+      'Guidance methods that steer a flow-matching-based generative weather model towards a prescribed extreme weather scenario.',
+    tags: ['flow matching', 'ML weather models', 'generative models'],
+    href: 'https://github.com/AlainJoss/guiding-generative-probabilistic-weather-models',
+    linkLabel: 'Thesis repository on GitHub',
+  },
   {
     context: 'SLF – research assistant',
     title: 'Snow micro-CT pipeline',

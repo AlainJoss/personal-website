@@ -75,7 +75,7 @@ h1 {
 
 
 .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.15rem; }
-.project-card {
+.card {
   display: flex;
   flex-direction: column;
   padding: 25px 25px 0;
@@ -85,7 +85,7 @@ h1 {
   text-decoration: none;
   transition: transform .15s, box-shadow .15s;
 }
-.project-card h3 {
+.card h3 {
   margin: 0 0 .875rem;
   font-size: var(--title);
   line-height: 1.35;
@@ -114,7 +114,7 @@ h1 {
   border-top: 1px solid var(--line);
   font-size: var(--small);
 }
-a.project-card:hover, a.project-card:focus-visible { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); }
+a.card:hover, a.card:focus-visible { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); }
 
 .about-page { padding-top: 3.5rem; padding-bottom: 4rem; }
 .about-page h1 { margin-bottom: 1.75rem; }
@@ -147,7 +147,7 @@ footer a { text-decoration: none; }
   h1 { font-size: 32px; }
   .intro, .about-page { padding-top: 2rem; }
   .project-grid { grid-template-columns: 1fr; }
-  .project-card { padding: 20px 20px 0; }
+  .card { padding: 20px 20px 0; }
   .card-link { min-height: 48px; }
   .about-copy { font-size: var(--text); }
 }
@@ -158,23 +158,6 @@ footer a { text-decoration: none; }
   nav { margin-left: auto; }
 }
 .intro-copy { max-width: 47rem; }
-.contact-cta {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin-top: 1.5rem;
-  padding: 9px 18px;
-  border: 1.5px solid var(--ink);
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--paper);
-  box-shadow: 3px 3px 0 var(--accent);
-  font-size: 13.5px;
-  font-weight: 700;
-  text-decoration: none;
-  transition: transform .12s, box-shadow .12s;
-}
-.contact-cta:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--accent); }
 .cta-row {
   display: flex;
   flex-wrap: wrap;
@@ -182,8 +165,8 @@ footer a { text-decoration: none; }
   gap: 0.75rem;
   margin-top: 1.5rem;
 }
-.cta-row .contact-cta { margin-top: 0; }
-.contact-secondary {
+/* One button style: outline, with the same hover lift as linked cards. */
+.button {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -194,11 +177,12 @@ footer a { text-decoration: none; }
   font-size: 13.5px;
   font-weight: 700;
   text-decoration: none;
+  transition: transform .15s, box-shadow .15s;
 }
-.contact-secondary:hover { background: var(--soft); }
-@media (prefers-reduced-motion: reduce) { .contact-cta { transition: none; } .contact-cta:hover { transform: none; } }
+.button:hover, .button:focus-visible { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); }
+@media (prefers-reduced-motion: reduce) { .button { transition: none; } .button:is(:hover, :focus-visible) { transform: none; } }
 
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .project-card { transition: none; } a.project-card:is(:hover, :focus-visible) { transform: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .card { transition: none; } a.card:is(:hover, :focus-visible) { transform: none; } }
 
 /* One-page portfolio with section navigation. */
 .header-backdrop {
@@ -244,32 +228,9 @@ footer a { text-decoration: none; }
   .masthead nav { width: 100%; justify-content: space-between; margin-left: 0; }
 }
 
-/* Thesis flagship: the one wide card, with the accent shadow the CV button uses. */
 .card-context { margin: 0 0 .75rem; font-size: var(--small); color: var(--muted); letter-spacing: .03em; }
-.flagship {
-  display: block;
-  padding: 36px 36px 0;
-  border: 1.5px solid var(--card-border);
-  border-radius: 14px;
-  background: var(--panel);
-  box-shadow: 5px 5px 0 var(--accent);
-  text-decoration: none;
-  transition: transform .15s, box-shadow .15s;
-}
-.flagship:hover, .flagship:focus-visible { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--accent); }
-.flagship h2 { max-width: 22em; margin: 0 0 1rem; font-size: clamp(24px, 3.2vw, 36px); font-weight: 700; line-height: 1.2; letter-spacing: -.015em; }
-.flagship-summary { max-width: 44em; margin: 0 0 1.75rem; font-size: 16.5px; line-height: 1.6; }
-.flagship-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; list-style: none; margin: 0 0 1.75rem; padding: 1.25rem 0 0; border-top: 1px solid var(--line); color: var(--body-secondary); }
-.step-label { display: block; margin-bottom: .375rem; font-weight: 700; color: var(--ink); }
-.flagship .tags { margin-top: 0; }
 #work .section-heading { margin-bottom: 32px; }
 .contact-section .section-intro a { color: var(--ink); text-decoration-color: var(--accent); text-decoration-thickness: 2px; overflow-wrap: anywhere; }
-@media (max-width: 700px) {
-  .flagship { padding: 22px 20px 0; box-shadow: 4px 4px 0 var(--accent); }
-  .flagship-summary { font-size: 15px; }
-  .flagship-steps { grid-template-columns: 1fr; gap: 1rem; }
-}
-@media (prefers-reduced-motion: reduce) { .flagship { transition: none; } .flagship:is(:hover, :focus-visible) { transform: none; } }
 .subline { margin: 0 0 1.5rem; font-size: 1.25rem; font-weight: 700; }
 .featured h1 { margin-bottom: .5rem; }
 .contact-note { margin: 1rem 0 0; color: var(--body-secondary); }
