@@ -32,8 +32,7 @@ export const projects: Project[] = [
     context: 'ETH Energy Now Challenge – 1st place',
     title: 'Heat pump controller',
     description: 'A prototype controller that optimizes large-scale heat pump operation.',
-    // TODO(Alain): confirm the exact company name behind "MAN".
-    detail: 'I built the ML pipeline, the first MVP the team showcased in front of the jury. The team won first place in December 2024, and that led to presenting to MAN at Hardbrücke. Two team members are now developing the prototype into the startup Elenir.',
+    detail: 'I built the ML pipeline behind the first MVP we showed the jury, which won first place in December 2024 and led to a presentation at MAN Energy Solutions in Hardbrücke.',
     tags: ['ml pipeline', 'energy'],
   },
   {
