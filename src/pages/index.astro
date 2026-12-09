@@ -3,7 +3,7 @@ import { projects, forecasting } from '../data/projects';
 import '../styles/global.css';
 const entries = forecasting ? [...projects, forecasting] : projects;
 const title = 'Alain Joss – Full-stack data scientist';
-const description = 'Alain Joss is a full-stack data scientist and machine learning engineer in Zürich. He builds data pipelines, databases, machine learning models, and the cloud services that run and monitor them.';
+const description = 'Alain Joss is a full-stack data scientist and machine learning engineer in Zürich. He builds data pipelines, machine learning models and simulations, and ships what he builds.';
 const email = 'alain.joss.1998@gmail.com';
 ---
 <!doctype html>
@@ -35,8 +35,10 @@ const email = 'alain.joss.1998@gmail.com';
           <h1 id="heading">Full-stack data scientist.</h1>
           <p class="subline">From raw data to production systems.</p>
           <div class="prose">
-            <p>Full stack means data pipelines, databases, machine learning models, and the cloud services that run and monitor them.</p>
-            <p>I’m Alain, based in Zürich. I work across research and industry and ship what I build: a pipeline at SLF that segments micro-CT scans of up to 100 GB, the machine learning pipeline for a heat pump controller prototype that won the ETH Energy Now Challenge, and research at WSL that led to two co-authored papers.</p>
+            <p>I’m Alain, based in Zürich. I ship what I build.</p>
+            <p>I’ve built a pipeline that segments micro-CT scans of snow of up to 100 GB.</p>
+            <p>I’ve built the machine learning pipeline for a heat pump controller prototype that won the ETH Energy Now Challenge.</p>
+            <p>And I’ve built the graph algorithm and simulations behind a food web study published in Communications Biology.</p>
           </div>
           <div class="cta-row">
             <a class="button" href={`mailto:${email}`}>Email me</a>
