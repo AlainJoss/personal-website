@@ -52,9 +52,10 @@ export const projects: Project[] = [
     title: 'Guided Flow Matching for Extreme Weather Scenarios',
     description:
       'Guidance methods that steer a flow-matching-based generative weather model towards a prescribed extreme weather scenario.',
+    detail: 'Built on the Geoarches framework (ArchesWeather and ArchesWeatherGen), with gradient-based guidance added for guided rollouts.',
     tags: ['flow matching', 'ML weather models', 'generative models'],
     href: 'https://github.com/AlainJoss/guiding-generative-probabilistic-weather-models',
-    linkLabel: 'Thesis repository on GitHub',
+    linkLabel: 'Thesis repository',
   },
   // TODO(Alain): Finance app. Goes live around Dec 31. Alain supplies the content.
   // Hidden slot: keep it commented out until then, so it does not render.
