@@ -13,6 +13,8 @@ export type Project = {
 /** Rendered in this order. The thesis stays first. */
 export const projects: Project[] = [
   {
+    // TODO(Alain): add a one-sentence result and one number from the thesis, e.g. as
+    // `detail: '...'`. Alain supplies both. Do not invent them.
     context: 'Master’s thesis – Swiss Data Science Center',
     title: 'Guided Flow Matching for Extreme Weather Scenarios',
     description:
@@ -25,15 +27,15 @@ export const projects: Project[] = [
     context: 'SLF – research assistant',
     title: 'Snow micro-CT pipeline',
     description: 'A pipeline that segments micro-CT scans of snow up to 100 GB.',
-    detail: 'Large-scale scientific data processing, built as a research assistant at SLF.',
-    tags: ['data pipelines', 'segmentation'],
+    detail: 'Built for large-scale scientific data. At SLF I also organized Navigating Coding Nightmares, a workshop on reproducible data pipelines.',
+    tags: ['data pipelines', 'segmentation', 'reproducibility'],
   },
   {
     context: 'WSL – research assistant',
     title: 'Food web resilience',
-    description: 'How species loss disrupts ecological networks.',
-    detail: 'Developed a node-removal algorithm and simulations to assess food-web robustness under species and habitat loss. Co-author of two papers, in Communications Biology and Scientific Data.',
-    tags: ['graph algorithms', 'simulation'],
+    description: 'How species loss disrupts ecological networks, from data collection to two published papers.',
+    detail: 'Contributed to the collection, validation, analysis and visualization of a species-level metaweb for Switzerland, published in Scientific Data. Developed a node-removal algorithm for directed graphs and simulations to assess food-web robustness under species and habitat loss, published in Communications Biology. Co-author of both papers.',
+    tags: ['data collection', 'graph algorithms', 'simulation'],
     href: 'https://www.nature.com/articles/s42003-025-08396-y',
     linkLabel: 'Read the Communications Biology paper',
   },
@@ -41,9 +43,20 @@ export const projects: Project[] = [
     context: 'ETH Energy Now Challenge – 1st place',
     title: 'Heat pump controller',
     description: 'A prototype controller that optimizes large-scale heat pump operation.',
-    detail: 'I built the ML pipeline. Two team members are now developing the prototype into the startup Elenir.',
+    detail: 'I built the ML pipeline. The prototype won first place in December 2024, and two team members are now developing it into the startup Elenir.',
     tags: ['ml pipeline', 'energy'],
   },
+  // TODO(Alain): Finance app. Goes live around Dec 31. Alain supplies the content.
+  // Hidden slot: keep it commented out until then, so it does not render.
+  // {
+  //   context: '',
+  //   title: 'Finance app',
+  //   description: '',
+  //   detail: '',
+  //   tags: [],
+  //   href: '',
+  //   linkLabel: '',
+  // },
 ];
 
 // Add the forecasting project's content and URL here when it is ready.
