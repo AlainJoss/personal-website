@@ -184,3 +184,102 @@ Each item names the critique point it answers.
     still named `project-portfolio`.
 11. **The dark palette is not wired up.** `theme-dark.css` exists but nothing follows
     `prefers-color-scheme`.
+
+---
+
+# Round 2 changes
+
+Alain's decisions for this round were given up front; this section records what was done and why.
+
+**Positioning and copy**
+- `h1` is "Full-stack data scientist.", subline "From raw data to production systems.", then one
+  line that says what full stack means (data pipelines, databases, machine learning models, and
+  the cloud services that run and monitor them). Why: the site now addresses clients and
+  collaborators as well as employers, and "machine learning engineer" alone undersold the range.
+- "Machine learning engineer" stays in the first About sentence and in the meta and og
+  descriptions, so the page is still found under that term. `<title>` is
+  "Alain Joss – Full-stack data scientist".
+- The hero paragraph is about him: work across research and industry, the SLF pipeline, the
+  Energy Now prototype, the two co-authored papers. The thesis and the degree are no longer in
+  the hero. Why: the thesis is one project, and leading with the master's read as "student".
+- "I'm looking for an ML engineering role at a startup" is removed. No job-search wording is
+  left in the pages or the README.
+- The CV button, the `cvHref` constant and the `cv.pdf` TODOs are removed (hero, contact,
+  README). Contact has a "CV on request." line instead. This closes round 1's open issue 1: no
+  dead link remains.
+- Contact: one sentence inviting people to write directly, the address as text, one
+  "Email me" button. Email is the single call to action on the page.
+- GitHub and LinkedIn: both are real links in the repo (`https://github.com/alainjoss`,
+  `https://linkedin.com/in/alainjoss`), so they were kept, as plain text links under the
+  contact button instead of buttons. Neither URL was opened or verified this round.
+- Middle dots replaced by " – " in the card context lines; em dashes in the page titles
+  replaced by en dashes. `archive/` was left as it is.
+- About gained one fact from the CV that was missing: the thesis was written at the Swiss Data
+  Science Center.
+
+**Layout and type**
+- `global.css` was rewritten rather than patched. One type scale (`--text-xs` .75rem,
+  `--text-sm` .875rem, `--text-base` 1.03125rem, `--text-lg` 1.25rem, `--text-xl` 1.5rem,
+  `--text-2xl` 2.25rem) and one spacing scale (`--space-1` .25rem to `--space-6` 4rem).
+- Body size everywhere is `--text-base` = 1.03125rem, the size the hero paragraph had (16.5px).
+  Hero text, About, Contact and card descriptions and details all use it. It no longer shrinks
+  on phones, so it is the same size at every width.
+- `h1` went from up to 52px to 2.25rem (2rem on narrow screens). Section headings are 1.5rem,
+  card titles 1.25rem.
+- Everything is in rem, including radii and the 1.5px card and button borders (.09375rem). The
+  1px tag border is the only px value left. Breakpoints are in em.
+- Nav: "Alain Joss" capitalised on the left, links on the right, inside the same 70rem column
+  as the content, so both edges line up with the page. The rule under the nav is gone.
+- The rules between sections are gone. Sections are separated by `--space-6` and heading size.
+- Dead CSS from older layouts (round 1 open issue 10, first half) was dropped in the rewrite.
+
+**Cards and buttons**
+- One `.card` style. The thesis is the first card in the grid, with the same style as the rest:
+  context line, title, one-sentence description, three tags (flow matching, ML weather models,
+  generative models) and the repository link. The Specify / Guide / Evaluate boxes and the
+  orange offset shadow are removed.
+- Cards that are links lift on hover with the food-web card's old treatment (move up-left by
+  .125rem, .25rem ink shadow). Cards without a link do not move. Nothing has a shadow at rest.
+- One `.button` style: outline, transparent, with that same hover lift. No filled button
+  anywhere, including the 404 page.
+- The grid is two columns on desktop (2 × 2 for four cards), one column below 44em. Why: three
+  columns left the fourth card orphaned.
+- The thin rule above the link label inside cards was removed along with the section rules.
+
+**Judgement calls not covered by the brief**
+- The thesis no longer has its own section, so the "Thesis" nav item was removed; the nav is
+  Work / About / Contact. The thesis card sits under the "Work" heading, first in the grid.
+  If the card should follow the hero with no heading in between, the heading is the one line
+  to remove.
+- The sticky header was kept.
+- `theme-dark.css` was not touched. It still overrides `--hover-muted`, which no longer exists.
+
+**Verification**
+- `npm run build` passes after each commit (3 pages).
+- Still not seen in a browser: none is installed in this environment. The layout was written
+  and checked by reading the CSS only.
+
+# Still weak / for round 3
+
+1. **Nobody has looked at it rendered.** Two rounds of layout changes are unseen. Check the nav
+   alignment, the 2 × 2 grid with uneven card heights (the thesis card has no detail line), and
+   the body size on a phone, where 1.03125rem monospace gives short lines.
+2. **"Industry" and "ship what I build" rest on thin evidence on the page.** The work shown is
+   research assistant work, a challenge prototype and a thesis. The production claim (databases,
+   cloud services, monitoring) appears only in its generic form, with no example. One concrete
+   shipped system, named and described, would carry the headline. Needs Alain's input.
+3. **Two of four cards have no link** (SLF pipeline, heat pump controller), and the Scientific
+   Data paper is named without a link. No URLs for these are in the repo.
+4. **The GitHub and LinkedIn URLs are unverified.** The thesis repository is under
+   `github.com/AlainJoss`, which matches, but the LinkedIn address should be checked by hand.
+5. **"CV on request" adds a step for employers.** That is the decision; revisit it if a CV
+   exists that can be published.
+6. **The thesis card still has no result or figure**, and now less text than before.
+7. **No social preview image** (`og:image`).
+8. **No stack named anywhere** (languages, frameworks, cloud). Only the generic form was
+   allowed this round.
+9. **The hero repeats the cards.** The SLF pipeline, the heat pump prototype and the papers are
+   in the hero paragraph and again directly below. Once item 2 is solved, the hero could be
+   shorter.
+10. **Housekeeping:** `package.json` and `wrangler.jsonc` are still named `project-portfolio`;
+    `theme-dark.css` is not wired to `prefers-color-scheme` and has a stale variable.
