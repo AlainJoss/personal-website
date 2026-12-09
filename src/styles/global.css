@@ -112,6 +112,7 @@ h1 { font-size: var(--text-2xl); font-weight: 700; line-height: var(--leading-ti
 .button {
   display: inline-flex;
   align-items: center;
+  gap: var(--space-2);
   min-height: 2.75rem;
   padding: var(--space-2) var(--space-4);
   border: var(--border-width) solid var(--ink);
@@ -122,6 +123,10 @@ h1 { font-size: var(--text-2xl); font-weight: 700; line-height: var(--leading-ti
   text-decoration: none;
   transition: transform .15s, box-shadow .15s;
 }
+
+/* Plain text links beside the button: no underline, same arrow hint as the cards. */
+.plain-link { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 2.75rem; font-size: var(--text-sm); font-weight: 700; text-decoration: none; }
+.plain-link:hover span, .plain-link:focus-visible span { color: var(--accent); }
 
 /* One card style. Only cards that are links lift on hover. */
 .card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
