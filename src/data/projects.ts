@@ -32,7 +32,7 @@ export const projects: Project[] = [
     context: 'SLF – research assistant',
     title: 'Snow micro-CT pipeline',
     description: 'A pipeline that segments micro-CT scans of snow up to 100 GB.',
-    detail: 'Built for large-scale scientific data. At SLF I also organized Navigating Coding Nightmares, a workshop on reproducible data pipelines.',
+    detail: 'Built for large-scale scientific data.',
     tags: ['data pipelines', 'segmentation', 'reproducibility'],
   },
   {
