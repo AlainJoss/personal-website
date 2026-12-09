@@ -25,7 +25,7 @@ export const projects: Project[] = [
     context: 'SLF – research assistant',
     title: 'Snow micro-CT pipeline',
     description: 'A pipeline that segments micro-CT scans of snow up to 70 GB.',
-    detail: 'It runs inside XamFlow on SLF’s servers, where it takes micro-CT samples through every step.',
+    detail: 'It runs inside XamFlow on SLF’s servers and takes each micro-CT sample through the full pipeline.',
     tags: ['data pipelines', 'segmentation', 'reproducibility'],
   },
   {
