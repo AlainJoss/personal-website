@@ -31,10 +31,10 @@ const email = 'alain.joss.1998@gmail.com';
       </header>
       </div>
       <main>
-        <section id="top" class="intro featured" aria-labelledby="heading">
+        <section id="top" class="hero" aria-labelledby="heading">
           <h1 id="heading">Full-stack data scientist.</h1>
           <p class="subline">From raw data to production systems.</p>
-          <div class="featured-intro">
+          <div class="prose">
             <p>Full stack means data pipelines, databases, machine learning models, and the cloud services that run and monitor them.</p>
             <p>I’m Alain, based in Zürich. I work across research and industry and ship what I build: a pipeline at SLF that segments micro-CT scans of up to 100 GB, the machine learning pipeline for a heat pump controller prototype that won the ETH Energy Now Challenge, and research at WSL that led to two co-authored papers.</p>
           </div>
@@ -44,15 +44,15 @@ const email = 'alain.joss.1998@gmail.com';
         </section>
         <section id="work" class="page-section" aria-labelledby="work-heading">
           <h2 class="section-heading" id="work-heading">Work</h2>
-          <div class="project-grid">
+          <div class="card-grid">
             {entries.map((project) => {
               const Card = project.href ? 'a' : 'article';
               return (
               <Card class="card" href={project.href}>
                 <p class="card-context">{project.context}</p>
                 <h3>{project.title}</h3>
-                <p class="project-summary">{project.description}</p>
-                {project.detail && <p class="project-detail">{project.detail}</p>}
+                <p>{project.description}</p>
+                {project.detail && <p class="card-detail">{project.detail}</p>}
                 <ul class="tags" aria-label="Topics">{project.tags.map(tag => <li>{tag}</li>)}</ul>
                 {project.href && <div class="card-link">{project.linkLabel}<span aria-hidden="true">↗</span></div>}
               </Card>
@@ -62,19 +62,19 @@ const email = 'alain.joss.1998@gmail.com';
         </section>
         <section id="about" class="page-section" aria-labelledby="about-heading">
           <h2 class="section-heading" id="about-heading">About</h2>
-          <div class="about-copy">
+          <div class="prose">
             <p>I’m a data scientist and machine learning engineer based in Zürich. I hold a master’s degree in Data Science from the University of Zürich (2026) and a bachelor’s degree in Business Administration with a minor in Computer Science from the University of Bern.</p>
             <p>As a research assistant I built large-scale scientific data pipelines at SLF and ecological network simulations at WSL, and I taught Data Science for Environmental Systems as a teaching assistant at ETH Zurich. I wrote my master’s thesis at the Swiss Data Science Center.</p>
           </div>
         </section>
-        <section id="contact" class="page-section contact-section" aria-labelledby="contact-heading">
+        <section id="contact" class="page-section" aria-labelledby="contact-heading">
           <h2 class="section-heading" id="contact-heading">Contact</h2>
-          <p class="section-intro">Write to me directly about a project, a collaboration or anything on this page: <a href={`mailto:${email}`}>{email}</a></p>
+          <p class="prose">Write to me directly about a project, a collaboration or anything on this page: <a href={`mailto:${email}`}>{email}</a></p>
           <div class="cta-row">
             <a class="button" href={`mailto:${email}`}>Email me</a>
           </div>
-          <p class="contact-note">CV on request.</p>
-          <p class="contact-note"><a href="https://github.com/alainjoss">GitHub</a> – <a href="https://linkedin.com/in/alainjoss">LinkedIn</a></p>
+          <p class="note">CV on request.</p>
+          <p class="note"><a href="https://github.com/alainjoss">GitHub</a> – <a href="https://linkedin.com/in/alainjoss">LinkedIn</a></p>
         </section>
       </main>
     </div>

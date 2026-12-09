@@ -21,9 +21,9 @@ Set your desired Worker name in `wrangler.jsonc` before deployment. For Cloudfla
 
 ## Content
 
-Edit `src/data/projects.ts` to update the thesis block (`thesis`), the card content (`projects`) and external links. The forecasting project is hidden until it has content. Replace `forecasting: Project | null = null` with a project object to populate it.
+Edit `src/data/projects.ts` to update the card content (`projects`, thesis first) and external links. The forecasting project is hidden until it has content. Replace `forecasting: Project | null = null` with a project object to populate it.
 
-Edit the color variables and layout in `src/styles/global.css`.
+Edit the colors, the type scale (`--text-*`) and the spacing scale (`--space-1` to `--space-6`) in `src/styles/global.css`. Sizes are in rem.
 
 ## Saved dark palette
 
