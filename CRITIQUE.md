@@ -199,7 +199,7 @@ Alain's decisions for this round were given up front; this section records what 
 - "Machine learning engineer" stays in the first About sentence and in the meta and og
   descriptions, so the page is still found under that term. `<title>` is
   "Alain Joss – Full-stack data scientist".
-- The hero paragraph is about him: work across research and industry, the SLF pipeline, the
+- The hero paragraph is about him: the SLF pipeline, the
   Energy Now prototype, the two co-authored papers. The thesis and the degree are no longer in
   the hero. Why: the thesis is one project, and leading with the master's read as "student".
 - "I'm looking for an ML engineering role at a startup" is removed. No job-search wording is
@@ -414,9 +414,9 @@ repo. `npm run build` passes (3 pages). Still not seen in a browser: none is ins
 - Back to the round-2 rhythm: one short line, one longer paragraph, then the Email button.
 - The three "I've built ..." sentences and the "snow of up to 100 GB" phrasing are gone. The
   longer paragraph is two sentences of prose: how he works, then where that has taken him.
-- "I work across research and industry" is back, by Alain's decision. A client confirmation is
-  pending; he removes it if it falls through.
-- Later removed again, by Alain's later decision: the hero paragraph now starts "I like to take a problem the whole way". He adds industry work when real projects come in.
+- "I work across research and industry" is not in the hero or anywhere else on the page, by
+  Alain's decision. The hero paragraph starts "I like to take a problem the whole way". He
+  adds industry work when real projects come in.
 - GitHub and LinkedIn are no longer in the hero. Only the Email button with its arrow.
 
 **Food web card, now about both papers**
@@ -470,9 +470,9 @@ repo. `npm run build` passes (3 pages). Still not seen in a browser: none is ins
    to take a problem the whole way" (hero), "The environmental sciences stayed with me through
    the master's" and "I care about code that other people can rerun" / "I like building against
    the clock" (About).
-3. **"From raw data to production" and "research and industry" are both promises for now.** The
-   first needs the finance app and the thesis demo live, the second the client confirmation.
-   The Finance app slot is ready in `projects.ts`.
+3. **"From raw data to production" is a promise for now.** It needs the finance app and the
+   thesis demo live. The Finance app slot is ready in `projects.ts`. (Round 5 backs it with
+   the SLF and heat pump cards.)
 4. **The hero no longer names the SLF pipeline's scale or the papers.** That was the price of
    not reading like a list. The cards carry those details.
 5. **The food web card is the only card that is not one big link.** If the mixed behaviour
@@ -486,3 +486,95 @@ repo. `npm run build` passes (3 pages). Still not seen in a browser: none is ins
 10. **GitHub and LinkedIn URLs are still unverified.**
 11. **Carried over:** no `og:image`; `package.json` and `wrangler.jsonc` are still named
     `project-portfolio`; `theme-dark.css` is not wired up and has a stale variable.
+
+# Round 5 changes
+
+Branch `claude/round-5`, on top of round 4. Section lengths, the hero structure, the contact
+section, layout, spacing and card style are unchanged. Sources: the CV, Alain's round 5 brief,
+the repo. `npm run build` passes (3 pages). Still not seen in a browser: none is installed here.
+
+**1. Production proof on two cards**
+- Micro-CT card: "Built for large-scale scientific data." is replaced by "It runs inside SamFlow
+  on SLF's servers, where it takes micro-CT samples through every step." Why: the old line
+  said nothing a reader could check; the new one says where the pipeline runs, which is what
+  backs "From raw data to production."
+- Heat pump card: the detail now reads "I built the ML pipeline, the first MVP the team
+  showcased in front of the jury. The team won first place in December 2024, and that led to
+  presenting to MAN at Hardbrücke. Two team members are now developing the prototype into the
+  startup Elenir." Why: it says what the pipeline was for (the thing shown to the jury) and
+  what followed.
+- The paper in preparation that uses the SLF pipeline is left out. Why: the brief allowed
+  leaving it out, the card asked for one short line, and an unpublished paper is a claim a
+  reader cannot check yet.
+
+**2. Hero**
+- "to something other people can run" now ends ", like the pipeline on SLF's servers." No new
+  sentence, 7 words added. SamFlow is not named in the hero. Nothing else in the hero changed.
+
+**3. Card order**
+- Now: micro-CT pipeline, heat pump controller, food web papers, thesis. Why: strongest proof
+  of shipped work first, for clients and employers.
+- Checked against the CV dates: SLF 09.2025 to 06.2026, Energy Now December 2024, WSL 2023,
+  master's until 08.2026. The order is by proof, not by date, and no card text claims
+  otherwise. I have no strong reason for a different order.
+
+**4. About order**
+- First sentence: bachelor's (Bern, 09.2019 to 01.2023) now comes before the master's (Zürich,
+  2026). Same words, swapped. Note: round 4 kept this paragraph word for word on Alain's
+  wish; the swap follows the round 5 brief. Easy to revert if he prefers the master's first.
+- Second paragraph unchanged. It was already in CV order: WSL (01.2023 to 09.2023) between the
+  degrees, then ETH teaching (from 09.2023), SLF (from 09.2025), the thesis.
+- Last paragraph: the two sentences are swapped, so the 2024 competitions (datathon April 2024,
+  Energy Now December 2024) come before the SLF workshop (2025 to 2026). The workshop keeps
+  its context clause. No dates added, to keep the length.
+
+**5. Food web card**
+- The whole card is clickable to the Communications Biology paper and lifts on hover like the
+  thesis card. How: the card stays an `<article>`; the title is a link with a `::after` overlay
+  covering the card; the Scientific Data link sits above the overlay (`position: relative;
+  z-index: 1`). No link is nested in another.
+- Keyboard: tabbing to the title link lifts the card and draws the focus outline around the
+  whole card; the next tab stop is the Scientific Data link. The lift on focus uses `:has()`;
+  a browser without it still shows the outline.
+- Footer labels: "Communications Biology ↗" (primary, bold, plain text because the overlay
+  already makes it clickable) and "Scientific Data ↗" (secondary, regular weight, a real link).
+- Title: "Food web robustness" instead of "Food web research". Why not the suggested "Food web
+  resilience": the CV and the brief both describe the study as assessing robustness, and round
+  4 dropped "resilience" as inaccurate. The dataset paper is covered by the first sentence.
+- In `projects.ts` the `links` list is replaced by `href` + `linkLabel` + `secondaryLink`.
+- The two sentences and "Co-author of two papers published in Nature Portfolio journals." are
+  unchanged.
+
+**6. This file**
+- The stale lines saying "research and industry" was back or pending are corrected.
+
+# For Alain to confirm
+
+1. **"SamFlow" spelling is unconfirmed.** It is not in the CV or the repo; written as in the
+   brief. There is a TODO in `projects.ts`.
+2. **"MAN": the exact company name.** Written as "MAN" as instructed. TODO in `projects.ts`.
+3. **"and that led to presenting to MAN".** I read "that" as the showcase and the win together.
+   Correct the sentence if the presentation followed from something more specific.
+
+# Still weak / for round 6
+
+1. **Five rounds, never seen rendered.** Check in a browser: the food web card hover and
+   keyboard focus, and its footer (two journal names side by side) next to the thesis footer
+   (label left, arrow right).
+2. **"SamFlow" is unexplained.** A reader outside SLF does not know what it is. A few words
+   from Alain (what kind of system it is) would make the line stronger.
+3. **Text on the food web card can no longer be selected with the mouse**, because the overlay
+   covers it. That is the cost of the stretched-link pattern.
+4. **"SLF" now appears in two consecutive hero sentences** ("the pipeline on SLF's servers",
+   then "snow research at SLF"). The second chunk was approved, so I left it.
+5. **The first card on the page has no link** (nor has the second). The CV has a LinkedIn post
+   for the Energy Now win and a link to elenir.ch, if Alain wants them public.
+6. **The paper in preparation** could become a line on the SLF card once it can be named.
+7. **The thesis card has no result and no number**, and is now last. TODO is in `projects.ts`.
+8. **"From raw data to production"** still gains most from the finance app and the thesis demo
+   going live. The Finance app slot is ready in `projects.ts`.
+9. **About carries no competition dates.** Adding "April 2024" and "December 2024" would cost
+   a few words.
+10. **Carried over:** the datathon repository from the CV is not linked; no stack named; GitHub
+    and LinkedIn URLs unverified; no `og:image`; `package.json` and `wrangler.jsonc` still named
+    `project-portfolio`; `theme-dark.css` not wired up.
