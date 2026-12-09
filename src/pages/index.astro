@@ -11,9 +11,9 @@ const sections = (['research', 'products'] as const).filter((section) =>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="ML engineer in Zürich. MSc in data science from the University of Zürich. Thesis on guided flow matching for extreme weather. Looking for a startup role." />
+    <meta name="description" content="ML engineer in Zürich. MSc in data science from the University of Zürich. Thesis on guided flow matching for extreme weather." />
     <meta property="og:title" content="Alain Joss — Data science &amp; ML engineering" />
-    <meta property="og:description" content="ML engineer in Zürich. MSc in data science from the University of Zürich. Thesis on guided flow matching for extreme weather. Looking for a startup role." />
+    <meta property="og:description" content="ML engineer in Zürich. MSc in data science from the University of Zürich. Thesis on guided flow matching for extreme weather." />
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#f2efe7" />
     <title>Alain Joss — Data science &amp; ML engineering</title>
@@ -30,15 +30,17 @@ const sections = (['research', 'products'] as const).filter((section) =>
       </div>
       <main>
         <section id="featured" class="intro featured" aria-labelledby="heading">
-          <h1 id="heading"><span>Machine learning engineer.</span><span>Weather, ecology, and snow.</span><span>Looking for a startup role.</span></h1>
+          <h1 id="heading"><span>Machine learning engineer.</span><span>Generative models and data pipelines for science.</span></h1>
           <div class="featured-intro">
             <p>Hi, I’m Alain.<br />ML engineer in Zürich. I recently completed my master’s in Data Science at the University of Zürich.</p>
             <p>For my thesis at the Swiss Data Science Center, “Guided Flow Matching for Extreme Weather Scenarios”, I developed and evaluated guidance methods for flow-matching-based generative weather models. I co-authored papers in Scientific Data and Communications Biology on food webs, and at SLF I built a pipeline that segments micro-CT scans of snow up to 100 GB.</p>
             <p>I won first place at the ETH Energy Now Challenge. I built the ML pipeline for a prototype controller that optimizes large-scale heat pump operation. Two team members are now developing it into the startup Elenir. I’m looking for an ML role at a startup.</p>
           </div>
-          <a class="contact-cta" href="#contact">Discuss a project ↗</a>
-          <!-- PLACEHOLDER: /cv.pdf — add Alain’s CV at public/cv.pdf. This link 404s until that file is there. -->
-          <div class="contact-links"><a href="/cv.pdf">CV ↗</a></div>
+          <div class="cta-row">
+            <!-- PLACEHOLDER: /cv.pdf — add Alain’s CV at public/cv.pdf. This link 404s until that file is there. -->
+            <a class="contact-cta" href="/cv.pdf">CV ↗</a>
+            <a class="contact-secondary" href="#contact">Get in touch</a>
+          </div>
         </section>
         <section id="projects" class="page-section" aria-labelledby="projects-heading">
           <h2 class="section-heading" id="projects-heading">Projects</h2>
@@ -76,7 +78,7 @@ const sections = (['research', 'products'] as const).filter((section) =>
         <section id="about" class="page-section" aria-labelledby="about-heading">
           <h2 class="section-heading" id="about-heading">About</h2>
           <div class="about-copy">
-            <p>I’m Alain Joss, a freelance data scientist and ML engineer based in Zürich. I’m deeply curious about systems, enjoy moving between disciplines, and particularly like building things.</p>
+            <p>I’m Alain Joss, an ML engineer based in Zürich. I work on machine learning and scientific computing. I’m curious about systems, I like moving between disciplines, and I particularly like building things.</p>
             <p>I hold a master’s degree in Data Science from the University of Zürich and a bachelor’s degree in Business Administration with a minor in Computer Science from the University of Bern.</p>
             <p>My experience includes research at SLF and WSL, from large-scale scientific data pipelines to ecological network simulations, and teaching Data Science for Environmental Systems at ETH Zurich.</p>
             <p>I’m interested in tools that automate repetitive work while preserving understanding and helping people develop new mental models.</p>
@@ -84,9 +86,13 @@ const sections = (['research', 'products'] as const).filter((section) =>
         </section>
         <section id="contact" class="page-section contact-section" aria-labelledby="contact-heading">
           <h2 class="section-heading" id="contact-heading">Let’s build something useful.</h2>
-          <p class="section-intro">A data pipeline, an ML experiment, or a tool your team needs. Tell me what you’re working on.</p>
-          <a class="contact-cta" href="mailto:alain.joss.1998@gmail.com">Discuss a project ↗</a>
-          <div class="contact-links"><!-- PLACEHOLDER: /cv.pdf — add Alain’s CV at public/cv.pdf. This link 404s until that file is there. --><a href="/cv.pdf">CV ↗</a><a href="https://github.com/alainjoss">GitHub ↗</a><a href="https://linkedin.com/in/alainjoss">LinkedIn ↗</a><a href="mailto:alain.joss.1998@gmail.com">Email ↗</a></div>
+          <p class="section-intro">Email is the best way to reach me.</p>
+          <div class="cta-row">
+            <!-- PLACEHOLDER: /cv.pdf — add Alain’s CV at public/cv.pdf. This link 404s until that file is there. -->
+            <a class="contact-cta" href="/cv.pdf">CV ↗</a>
+            <a class="contact-secondary" href="mailto:alain.joss.1998@gmail.com">Get in touch</a>
+          </div>
+          <div class="contact-links"><a href="https://github.com/alainjoss">GitHub ↗</a><a href="https://linkedin.com/in/alainjoss">LinkedIn ↗</a><a href="mailto:alain.joss.1998@gmail.com">Email ↗</a></div>
         </section>
       </main>
     </div>
