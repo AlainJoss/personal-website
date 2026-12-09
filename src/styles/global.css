@@ -128,7 +128,7 @@ h1 { font-size: var(--text-2xl); font-weight: 700; line-height: var(--leading-ti
 .plain-link { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 2.75rem; font-size: var(--text-sm); font-weight: 700; text-decoration: none; }
 .plain-link:hover span, .plain-link:focus-visible span { color: var(--accent); }
 
-/* One card style. Only cards that are links lift on hover. */
+/* One card style. Only cards that link somewhere lift on hover. */
 .card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
 .card {
   display: flex;
@@ -147,13 +147,21 @@ h1 { font-size: var(--text-2xl); font-weight: 700; line-height: var(--leading-ti
 .tags { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; padding: 0; margin-top: auto; }
 .tags li { border: 1px solid var(--line); border-radius: var(--radius-pill); padding: 0 var(--space-2); font-size: var(--text-xs); letter-spacing: .04em; color: var(--muted); }
 .card-link { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); font-size: var(--text-sm); font-weight: 700; }
-/* Footer of a card with several links. The card itself is not a link, so it does not lift;
-   each link shows the accent arrow on hover instead, like the plain links in Contact. */
-.card-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); font-size: var(--text-sm); font-weight: 700; }
-.card-links a { display: inline-flex; align-items: baseline; gap: var(--space-2); text-decoration: none; }
+/* A card with two links. The card is an article; its title link is stretched over the whole
+   card with ::after, so a click anywhere goes to the primary link and the card lifts like the
+   others. The secondary link sits above that overlay. No link is nested inside another. */
+.card-stretched { position: relative; }
+.stretched-link { text-decoration: none; }
+.stretched-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+/* Keyboard focus: the outline is drawn around the whole card, not just the title text. */
+.stretched-link:focus-visible { outline: none; }
+.stretched-link:focus-visible::after { outline: .125rem solid var(--accent); outline-offset: var(--space-1); border-radius: var(--radius); }
+.card-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-4); font-size: var(--text-sm); font-weight: 700; }
+.card-links-primary, .card-links a { display: inline-flex; align-items: baseline; gap: var(--space-2); }
+.card-links a { position: relative; z-index: 1; font-weight: 400; text-decoration: none; }
 .card-links a:hover span, .card-links a:focus-visible span { color: var(--accent); }
 
-a.card:hover, a.card:focus-visible, .button:hover, .button:focus-visible { transform: var(--lift); box-shadow: var(--lift-shadow); }
+a.card:hover, a.card:focus-visible, .card-stretched:hover, .card-stretched:has(.stretched-link:focus-visible), .button:hover, .button:focus-visible { transform: var(--lift); box-shadow: var(--lift-shadow); }
 
 @media (max-width: 44em) {
   :root { --text-2xl: 2rem; --space-6: 3rem; }
@@ -163,4 +171,5 @@ a.card:hover, a.card:focus-visible, .button:hover, .button:focus-visible { trans
   html { scroll-behavior: auto; }
   .card, .button { transition: none; }
   a.card:is(:hover, :focus-visible), .button:is(:hover, :focus-visible) { transform: none; }
+  .card-stretched:hover, .card-stretched:has(.stretched-link:focus-visible) { transform: none; }
 }

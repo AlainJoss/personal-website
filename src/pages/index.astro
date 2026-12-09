@@ -46,16 +46,24 @@ const email = 'alain.joss.1998@gmail.com';
           <h2 class="section-heading" id="work-heading">Work</h2>
           <div class="card-grid">
             {entries.map((project) => {
-              const Card = project.href ? 'a' : 'article';
+              // A card with a second link cannot be one big anchor (no links inside links).
+              // It is an article, and its title link is stretched over the card instead.
+              const stretched = Boolean(project.href && project.secondaryLink);
+              const Card = project.href && !stretched ? 'a' : 'article';
               return (
-              <Card class="card" href={project.href}>
+              <Card class:list={['card', stretched && 'card-stretched']} href={stretched ? undefined : project.href}>
                 <p class="card-context">{project.context}</p>
-                <h3>{project.title}</h3>
+                <h3>{stretched ? <a class="stretched-link" href={project.href}>{project.title}</a> : project.title}</h3>
                 <p>{project.description}</p>
                 {project.detail && <p class="card-detail">{project.detail}</p>}
                 <ul class="tags" aria-label="Topics">{project.tags.map(tag => <li>{tag}</li>)}</ul>
-                {project.href && <div class="card-link">{project.linkLabel}<span aria-hidden="true">↗</span></div>}
-                {project.links && <div class="card-links">{project.links.map(link => <a href={link.href}>{link.label}<span aria-hidden="true">↗</span></a>)}</div>}
+                {project.href && !stretched && <div class="card-link">{project.linkLabel}<span aria-hidden="true">↗</span></div>}
+                {stretched && project.secondaryLink && (
+                  <div class="card-links">
+                    <span class="card-links-primary">{project.linkLabel}<span aria-hidden="true">↗</span></span>
+                    <a href={project.secondaryLink.href}>{project.secondaryLink.label}<span aria-hidden="true">↗</span></a>
+                  </div>
+                )}
               </Card>
               );
             })}

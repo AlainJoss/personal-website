@@ -9,10 +9,11 @@ export type Project = {
   /** Footer label. Only shown for cards that link somewhere. */
   linkLabel?: string;
   /**
-   * For a card that points to more than one place. Leave `href` unset: the card is then
-   * not a link itself, and these render as separate links in the footer.
+   * A second, smaller link for a card that points to two places. Needs `href` and `linkLabel`.
+   * The card is then an article whose title link is stretched over the whole card, and this
+   * link sits above that overlay, so no link is nested inside another.
    */
-  links?: { label: string; href: string }[];
+  secondaryLink?: { label: string; href: string };
 };
 
 /**
@@ -38,14 +39,13 @@ export const projects: Project[] = [
   },
   {
     context: 'WSL – research assistant',
-    title: 'Food web research',
+    title: 'Food web robustness',
     description: 'For a species-level metaweb dataset for Switzerland, I contributed to validation, analysis and visualization.',
     detail: 'For a second study, I developed a node-removal algorithm for directed graphs and the simulations that assess food web robustness under species and habitat loss. Co-author of two papers published in Nature Portfolio journals.',
     tags: ['data validation', 'graph algorithms', 'simulation'],
-    links: [
-      { label: 'Dataset paper', href: 'https://www.nature.com/articles/s41597-025-05487-7' },
-      { label: 'Simulation paper', href: 'https://www.nature.com/articles/s42003-025-08396-y' },
-    ],
+    href: 'https://www.nature.com/articles/s42003-025-08396-y',
+    linkLabel: 'Communications Biology',
+    secondaryLink: { label: 'Scientific Data', href: 'https://www.nature.com/articles/s41597-025-05487-7' },
   },
   {
     // TODO(Alain): add a one-sentence result and one number from the thesis, e.g. as
