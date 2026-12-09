@@ -1,6 +1,6 @@
 # Project portfolio
 
-A fully static Astro site, deployed as Cloudflare Workers static assets. No backend or browser JavaScript is required.
+A fully static Astro site, deployed as Cloudflare Workers static assets. No backend. The only browser JavaScript is a small script that highlights the current section in the navigation.
 
 ## Local development
 
@@ -21,7 +21,7 @@ Set your desired Worker name in `wrangler.jsonc` before deployment. For Cloudfla
 
 ## Content
 
-Edit `src/data/projects.ts` to update card content and external links. The forecasting project is hidden until it has content. Replace `forecasting: Project | null = null` with a project object to populate it.
+Edit `src/data/projects.ts` to update the thesis block (`thesis`), the card content (`projects`) and external links. The CV button links to `/cv.pdf`: add the file at `public/cv.pdf` (not in the repo yet). The forecasting project is hidden until it has content. Replace `forecasting: Project | null = null` with a project object to populate it.
 
 Edit the color variables and layout in `src/styles/global.css`.
 
