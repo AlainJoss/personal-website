@@ -27,22 +27,6 @@ export const projects: Project[] = [
     href: 'https://www.nature.com/articles/s42003-025-08396-y',
     linkLabel: 'Read the paper',
   },
-  {
-    section: 'products',
-    title: 'numerino',
-    description: 'A workspace for understanding and organizing personal finances.',
-    detail: 'Transaction classification, cash flow and balance tracking, document management, and preparation of Swiss tax declarations.',
-    tags: ['personal finance', 'agents'],
-    linkLabel: 'In development',
-  },
-  {
-    section: 'products',
-    title: 'tabulino',
-    description: 'A platform for automating workflows for tabular datasets.',
-    detail: 'From data analysis to machine learning modeling and data pipelines.',
-    tags: ['reproducible science', 'agents'],
-    linkLabel: 'Next in queue',
-  },
 ];
 
 // Add the forecasting project's content and URL here when it is ready.
