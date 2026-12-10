@@ -1,5 +1,8 @@
 ---
+// Every piece of text on this page comes from src/content/site.md (Alain edits that file).
+import { site } from '../lib/siteText';
 import '../styles/global.css';
+const { notFound } = site;
 ---
 <!doctype html>
 <html lang="en">
@@ -8,16 +11,16 @@ import '../styles/global.css';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#f2efe7" />
-    <title>Page not found – Alain Joss</title>
+    <title>{notFound.title}</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
     <main class="shell hero">
-      <p class="eyebrow">404</p>
-      <h1>Nothing here.</h1>
+      <p class="eyebrow">{notFound.eyebrow}</p>
+      <h1>{notFound.headline}</h1>
       <div class="cta-row">
-        <a class="button" href="/">Back to the homepage</a>
-        <a class="button" href="mailto:alain.joss.1998@gmail.com">Email me<span aria-hidden="true">↗</span></a>
+        <a class="button" href={notFound.buttons[0].href}>{notFound.buttons[0].label}</a>
+        <a class="button" href={notFound.buttons[1].href}>{notFound.buttons[1].label}<span aria-hidden="true">↗</span></a>
       </div>
     </main>
   </body>
