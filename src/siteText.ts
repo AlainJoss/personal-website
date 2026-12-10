@@ -1,20 +1,7 @@
-/**
- * Reads src/content/site.md, the one file that holds every piece of text on the site,
- * and turns it into typed data for the pages. Runs at build time only.
- *
- * The file is a light, labelled markdown:
- *   ## Section            one per part of the page (Hero, Work, About, ...)
- *   ### Card title        one per project card, inside "## Work"
- *   Label: value          a labelled field, e.g. "Context: SLF - research assistant"
- *   [label](url)          a link
- *   - [label](#id)        a menu entry
- *   plain paragraphs      body text; a blank line separates paragraphs
- *   <!-- note -->         notes are ignored (and can switch a card off)
- *
- * Any problem (missing section, missing or misspelled label, broken link, ...) throws an
- * error that names the file and line, which fails the build.
- */
-import rawSource from '../content/site.md?raw';
+// Reads src/content/site.md (the one file with all site text) at build time.
+// The format is explained at the top of site.md. Any problem throws an error naming
+// the file and line, which fails the build, so a broken edit cannot ship.
+import rawSource from './content/site.md?raw';
 
 export type Link = { label: string; href: string };
 
@@ -194,7 +181,7 @@ function collectFields(items: Item[], where: string, allowed: string[], opts: { 
 const SECTIONS = ['Browser tab and search results', 'Top bar', 'Hero', 'Work', 'About', 'Contact', 'Page not found'];
 const q = (s: string) => '"## ' + s + '"';
 
-export function parseSite(source: string): Site {
+function parseSite(source: string): Site {
   const blocks = splitBlocks(stripNotes(source.replace(/\r\n?/g, '\n')));
   const byName = new Map<string, Block>();
   for (const b of blocks) {
@@ -309,5 +296,4 @@ export function parseSite(source: string): Site {
   return { meta, topBar, hero, work, about, contact, notFound };
 }
 
-/** The site text. Import this from pages. */
 export const site: Site = parseSite(rawSource);
