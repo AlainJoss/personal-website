@@ -20,10 +20,10 @@ const { meta, topBar, hero, work, about, contact } = site;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
-    <!-- Pixel-reveal: hide the hero text before first paint (src/pixel-anim.ts takes over and
-         removes the class). Only JS adds it; the timeout shows the text if the module never starts.
-         The module clears this timer (window.__paFailsafe) when it takes over, so a start delay
-         can never be cut short by it. -->
+    <!-- Pixel-reveal: hide the hero text before first paint, so neither the crisp text nor a
+         layout shift flashes before src/pixel-anim.ts draws its first (coarsest) pixelated frame
+         and removes the class in the same task. Only JS adds it; the timeout shows the text if
+         the module never starts, and the module clears it (window.__paFailsafe) when it takes over. -->
     <script is:inline>
       (function () {
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -95,11 +95,6 @@ const { meta, topBar, hero, work, about, contact } = site;
           </div>
         </section>
       </main>
-    </div>
-    <!-- temporary: remove once a delay is chosen (start-delay preview bar, shown by src/pixel-anim.ts) -->
-    <div class="pa-preview" data-preview-chrome role="group" aria-label="Animation start delay preview" hidden>
-      {[0, 250, 500, 1000].map(ms => <button type="button" data-delay={ms} aria-pressed="false">{ms} ms</button>)}
-      <button type="button" data-replay>Replay</button>
     </div>
     <script>
       import '../pixel-anim';
