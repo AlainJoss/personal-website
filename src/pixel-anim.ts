@@ -1,10 +1,11 @@
 // Pixel-reveal of the hero headline and subline: coarse-to-fine ink blocks ("Resolution").
-// The text is drawn as 6 px -> 4 px -> 2 px blocks on an aria-hidden overlay canvas, then the
-// overlay is removed and the real text (which kept its layout and stayed selectable) shows.
-// PREVIEW BUILD: the same animation at four speeds. Once one is chosen, keep its STEP_MS entry
-// and delete the switcher at the bottom.
+// The text is drawn as 6 px -> 4 px -> 2 px blocks (400 ms each) on an aria-hidden overlay canvas,
+// then the overlay is removed and the real text (which kept its layout and stayed selectable) shows.
+// The inline head script in index.astro hides the text before first paint by adding .pa-pending
+// to <html> (not under prefers-reduced-motion); this module plays only if that class is still
+// there, and removes it as soon as it takes over, so the head script's failsafe becomes a no-op.
 
-/** Geometry of one element, measured once per play. All lengths in device px from (X, Y). */
+/** Geometry of one element, measured once. All lengths in device px from (X, Y). */
 type Geo = {
   el: HTMLElement; dpr: number;
   X: number; Y: number;      // grid origin in the viewport: the element's top-left, on whole device px
@@ -15,8 +16,8 @@ type Geo = {
 const INK = '#231e16';
 const COVER = 0.4;           // a block is ink when the glyphs cover at least this much of it
 const SIZES = [6, 4, 2];     // CSS px per step, for the headline
-const STEP_MS = [160, 240, 320, 400]; // speeds 1-4; total = SIZES.length * step
-const params = new URLSearchParams(location.search);
+const STEP_MS = 400;         // total = SIZES.length * STEP_MS = 1200 ms
+const overlays: HTMLCanvasElement[] = [];
 
 function canvas(w: number, h: number) {
   const c = document.createElement('canvas');
@@ -61,8 +62,8 @@ function runs(cols: number, rows: number, on: (x: number, y: number) => boolean)
   return out;
 }
 
-/** Returns frame(t), t in ms since the start: step i covers [i, i+1) * stepMs, nothing before 0. */
-function resolution(g: Geo, stepMs: number) {
+/** Puts the overlay in place and returns frame(t), t in ms since the start: step i covers [i, i+1) * STEP_MS. */
+function resolution(g: Geo) {
   const { el, dpr, X, Y, W, H } = g, cs = getComputedStyle(el);
   // Rasterise the text offscreen, each character exactly where the browser laid it out. The font
   // is set at its CSS size and the context scaled, as the browser does (same font selection).
@@ -92,7 +93,7 @@ function resolution(g: Geo, stepMs: number) {
     return { b, blocks: runs(cols, rows, (x, y) => sum[y * cols + x] >= min) };
   });
   const cv = canvas(W, H), ctx = cv.getContext('2d')!;
-  cv.dataset.pa = '';
+  overlays.push(cv);
   cv.setAttribute('aria-hidden', 'true');
   cv.style.cssText = `position:absolute;left:${X / dpr + window.scrollX}px;top:${Y / dpr + window.scrollY}px;width:${W / dpr}px;height:${H / dpr}px;pointer-events:none`;
   ctx.fillStyle = INK;
@@ -100,7 +101,7 @@ function resolution(g: Geo, stepMs: number) {
   el.style.color = 'transparent'; // real text keeps its layout and stays selectable
   let shown = -1;
   return (t: number) => {
-    const step = t <= 0 ? -1 : Math.min(frames.length - 1, Math.floor(t / stepMs));
+    const step = t <= 0 ? -1 : Math.min(frames.length - 1, Math.floor(t / STEP_MS));
     if (step === shown) return;
     shown = step;
     ctx.clearRect(0, 0, W, H);
@@ -109,86 +110,31 @@ function resolution(g: Geo, stepMs: number) {
   };
 }
 
-// ---- player + test hooks ------------------------------------------------------------------
-
 const html = document.documentElement;
 const els = [...document.querySelectorAll<HTMLElement>('#heading, .hero .subline')];
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const pa = { state: 'idle', mode: 0, duration: 0, stepMs: 0, done: Promise.resolve() };
-Object.assign(window, { __pa: pa });
-let raf = 0, settle = () => {};
+let raf = 0;
 
-/** Cancel whatever is running and show the plain text. This is also the hand-off. */
-function stop(state: string) {
+/** End the animation (or cancel it, e.g. on resize) and hand off to the real text. */
+function finish() {
   cancelAnimationFrame(raf);
-  document.querySelectorAll('canvas[data-pa]').forEach(c => c.remove());
+  window.removeEventListener('resize', finish); // the geometry was measured once
+  overlays.splice(0).forEach(c => c.remove());
   for (const el of els) el.style.removeProperty('color');
   html.classList.remove('pa-pending');
-  pa.state = state;
-  settle();
 }
 
-/** mode 0 = off, 1-4 = speed. freeze (0..1): render the single frame at that share of the total and stay there. */
-function play(mode: number, freeze?: number) {
-  stop('idle');
-  const stepMs = STEP_MS[mode - 1] ?? 0, dur = SIZES.length * stepMs;
-  Object.assign(pa, { mode, stepMs, duration: dur, done: new Promise<void>(resolve => (settle = resolve)) });
-  if (!stepMs || reducedMotion.matches) return stop(stepMs ? 'done' : 'idle');
-  const frames = els.map(el => resolution(measure(el), stepMs)); // the only layout reads
-  const draw = (t: number) => frames.forEach(frame => frame(t));
-  // freeze * steps * stepMs (not freeze * dur): t / stepMs is then the same number at every speed.
-  draw(freeze === undefined ? 0 : freeze * SIZES.length * stepMs);
-  if (freeze !== undefined) { pa.state = 'frozen'; return settle(); }
-  pa.state = 'playing';
+if (html.classList.contains('pa-pending') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const frames = els.map(el => resolution(measure(el))); // the only layout reads
+  html.classList.remove('pa-pending'); // the overlays and inline colours have taken over
+  window.addEventListener('resize', finish);
   const t0 = performance.now();
   const tick = () => {
     const t = performance.now() - t0;
-    if (t >= dur) return stop('done');
-    draw(t);
+    if (t >= SIZES.length * STEP_MS) return finish();
+    frames.forEach(frame => frame(t));
     raf = requestAnimationFrame(tick);
   };
-  raf = requestAnimationFrame(tick);
+  tick();
+} else {
+  finish();
 }
-
-// The geometry is measured once, so a resize mid-animation just ends it.
-window.addEventListener('resize', () => { if (pa.state === 'playing') stop('done'); });
-
-// ?anim=0..4 (0 = off); ?speed=1..4 is an alias, used only when ?anim is absent or invalid.
-const valid = (v: string | null, lo: number) => v !== null && v !== '' && Number.isInteger(+v) && +v >= lo && +v <= STEP_MS.length;
-const anim = params.get('anim'), speed = params.get('speed');
-let mode = valid(anim, 0) ? +anim! : valid(speed, 1) ? +speed! : 1;
-
-// temporary: remove once a speed is chosen (preview switcher bar, with its CSS in global.css)
-if (params.get('chrome') !== '0') {
-  const bar = document.createElement('div');
-  bar.dataset.previewChrome = '';
-  bar.setAttribute('role', 'group');
-  bar.setAttribute('aria-label', 'Animation preview');
-  const labels = [...STEP_MS.map((ms, i) => `${i + 1}. ${SIZES.length * ms}ms`), 'Off', 'Replay'];
-  const buttons = labels.map((label, i) => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = label;
-    const target = i < STEP_MS.length ? i + 1 : i === STEP_MS.length ? 0 : -1; // -1 = replay
-    button.addEventListener('click', () => {
-      if (target < 0) { if (mode) play(mode); return; } // Replay; does nothing while Off
-      mode = target;
-      const url = new URL(location.href);
-      url.searchParams.set('anim', String(mode));
-      url.searchParams.delete('speed');
-      url.searchParams.delete('freeze');
-      history.replaceState(null, '', url);
-      sync();
-      play(mode);
-    });
-    bar.append(button);
-    return { button, target };
-  });
-  const sync = () => buttons.forEach(({ button, target }) => { if (target >= 0) button.setAttribute('aria-pressed', String(target === mode)); });
-  sync();
-  html.classList.add('pa-chrome');
-  document.body.append(bar);
-}
-
-const freeze = params.get('freeze');
-play(mode, freeze === null ? undefined : Math.min(1, Math.max(0, Number(freeze) || 0)));

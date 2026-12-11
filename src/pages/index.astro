@@ -20,11 +20,11 @@ const { meta, topBar, hero, work, about, contact } = site;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
-    <!-- Pixel-reveal: hide the hero text before first paint when an animation will play
-         (src/pixel-anim.ts takes over). Only JS adds the class; the timeout is a failsafe. -->
+    <!-- Pixel-reveal: hide the hero text before first paint (src/pixel-anim.ts takes over and
+         removes the class). Only JS adds it; the timeout shows the text if the module never starts. -->
     <script is:inline>
       (function () {
-        if (new URLSearchParams(location.search).get('anim') === '0' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         var c = document.documentElement.classList;
         c.add('pa-pending');
         setTimeout(function () { c.remove('pa-pending'); }, 1500);
