@@ -96,11 +96,6 @@ const { meta, topBar, hero, work, about, contact } = site;
         </section>
       </main>
     </div>
-    <!-- temporary: remove once a hold time is chosen (hold-time preview bar, shown by src/pixel-anim.ts) -->
-    <div class="pa-preview" data-preview-chrome role="group" aria-label="Animation hold time preview" hidden>
-      {[600, 1000, 1500, 2000, 3000].map(ms => <button type="button" data-hold={ms} aria-pressed="false">{ms} ms</button>)}
-      <button type="button" data-replay>Replay</button>
-    </div>
     <script>
       import '../pixel-anim';
     </script>
