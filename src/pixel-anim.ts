@@ -3,7 +3,8 @@
 // then the overlay is removed and the real text (which kept its layout and stayed selectable) shows.
 // The inline head script in index.astro hides the text before first paint by adding .pa-pending
 // to <html> (not under prefers-reduced-motion); this module plays only if that class is still
-// there, and removes it as soon as it takes over, so the head script's failsafe becomes a no-op.
+// there, and when it takes over it clears the head script's failsafe timer and keeps the text
+// hidden itself (inline colour) through the start delay, then plays.
 
 /** Geometry of one element, measured once. All lengths in device px from (X, Y). */
 type Geo = {
@@ -112,29 +113,71 @@ function resolution(g: Geo) {
 
 const html = document.documentElement;
 const els = [...document.querySelectorAll<HTMLElement>('#heading, .hero .subline')];
-let raf = 0;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let raf = 0, wait = 0;
+
+// temporary: remove once a delay is chosen. Start delay (ms of blank paper before the sequence),
+// chosen with ?delay=0|250|500|1000 or the preview bar; default 500.
+const DELAYS = [0, 250, 500, 1000];
+const param = Number(new URLSearchParams(location.search).get('delay') || NaN);
+let delay = DELAYS.includes(param) ? param : 500;
 
 /** End the animation (or cancel it, e.g. on resize) and hand off to the real text. */
 function finish() {
   cancelAnimationFrame(raf);
+  clearTimeout(wait);
   window.removeEventListener('resize', finish); // the geometry was measured once
   overlays.splice(0).forEach(c => c.remove());
   for (const el of els) el.style.removeProperty('color');
   html.classList.remove('pa-pending');
 }
 
-if (html.classList.contains('pa-pending') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const frames = els.map(el => resolution(measure(el))); // the only layout reads
-  html.classList.remove('pa-pending'); // the overlays and inline colours have taken over
+/** Blank paper for `delay` ms, then 6 -> 4 -> 2 px -> crisp. */
+function play() {
+  finish();
+  for (const el of els) el.style.color = 'transparent'; // layout kept; replaces .pa-pending
+  html.classList.remove('pa-pending');
   window.addEventListener('resize', finish);
-  const t0 = performance.now();
-  const tick = () => {
-    const t = performance.now() - t0;
-    if (t >= SIZES.length * STEP_MS) return finish();
-    frames.forEach(frame => frame(t));
-    raf = requestAnimationFrame(tick);
-  };
-  tick();
+  wait = window.setTimeout(() => {
+    const frames = els.map(el => resolution(measure(el))); // the only layout reads
+    const t0 = performance.now();
+    const tick = () => {
+      const t = performance.now() - t0;
+      if (t >= SIZES.length * STEP_MS) return finish();
+      frames.forEach(frame => frame(t));
+      raf = requestAnimationFrame(tick);
+    };
+    tick();
+  }, delay);
+}
+
+if (html.classList.contains('pa-pending') && !reduced) {
+  // Take over: disarm the head script's failsafe so it cannot reveal the text mid-delay.
+  // If the failsafe already fired, .pa-pending is gone and we never get here: the visible text
+  // is not hidden again (only an explicit click in the preview bar replays it).
+  clearTimeout((window as unknown as { __paFailsafe?: number }).__paFailsafe);
+  play();
 } else {
   finish();
+}
+
+// temporary: remove once a delay is chosen (preview bar; not shown under reduced motion).
+const bar = document.querySelector<HTMLElement>('[data-preview-chrome]');
+if (bar && !reduced) {
+  const buttons = [...bar.querySelectorAll<HTMLButtonElement>('[data-delay]')];
+  const mark = () => buttons.forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.delay) === delay)));
+  mark();
+  bar.hidden = false;
+  bar.addEventListener('click', e => {
+    const b = (e.target as Element).closest<HTMLButtonElement>('button');
+    if (!b) return;
+    if (b.dataset.delay !== undefined) {
+      delay = Number(b.dataset.delay);
+      const url = new URL(location.href);
+      url.searchParams.set('delay', String(delay));
+      history.replaceState(history.state, '', url);
+      mark();
+    }
+    play();
+  });
 }

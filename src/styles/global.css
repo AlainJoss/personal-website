@@ -166,6 +166,14 @@ a.card:hover, a.card:focus-visible, .card-stretched:hover, .card-stretched:has(.
    the module (or by the head script's failsafe if the module never starts). */
 .pa-pending #heading, .pa-pending .hero .subline { color: transparent; }
 
+/* temporary: remove once a delay is chosen (start-delay preview bar) */
+.pa-preview { position: fixed; left: 50%; bottom: var(--space-2); transform: translateX(-50%); z-index: 30; display: flex; gap: var(--space-1); padding: var(--space-1); background: var(--paper); border: var(--border-width) solid var(--ink); border-radius: var(--radius-pill); font: var(--text-xs) / 1 var(--mono); white-space: nowrap; }
+.pa-preview[hidden] { display: none; }
+.pa-preview button { font: inherit; color: var(--ink); background: transparent; border: 0; border-radius: var(--radius-pill); padding: var(--space-1) var(--space-2); cursor: pointer; }
+.pa-preview button:hover { background: var(--line); }
+.pa-preview button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.pa-preview button:focus-visible { outline: .125rem solid var(--accent); outline-offset: .125rem; }
+
 @media (max-width: 44em) {
   :root { --text-2xl: 2rem; --space-6: 3rem; }
   .hero { padding-top: var(--space-4); }
