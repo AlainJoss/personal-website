@@ -165,7 +165,7 @@ a.card:hover, a.card:focus-visible, .card-stretched:hover, .card-stretched:has(.
    animation takes over. The class is only ever added by script. */
 .pa-pending #heading, .pa-pending .hero .subline { color: transparent; }
 
-/* temporary: remove once an option is chosen (preview switcher bar) */
+/* temporary: remove once a speed is chosen (preview switcher bar) */
 [data-preview-chrome] { position: fixed; inset: auto 0 0 0; z-index: 30; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-1) var(--space-2); padding: var(--space-2); border-top: .0625rem solid var(--ink); background: var(--paper); font-size: var(--text-xs); line-height: 1.4; }
 [data-preview-chrome] button { padding: .125rem var(--space-2); border: .0625rem solid var(--ink); border-radius: var(--radius-pill); background: transparent; color: var(--ink); font: inherit; cursor: pointer; }
 [data-preview-chrome] button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
