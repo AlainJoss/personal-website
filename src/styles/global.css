@@ -143,7 +143,7 @@ h1 { font-size: var(--text-2xl); font-weight: 700; line-height: var(--leading-ti
 .card h3 { font-size: var(--text-lg); font-weight: 700; line-height: var(--leading-tight); letter-spacing: -.01em; }
 .card-detail { color: var(--body-secondary); }
 .tags { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; padding: 0; margin-top: auto; }
-.tags li { border: 1px solid var(--line); border-radius: var(--radius-pill); padding: 0 var(--space-2); font-size: var(--text-xs); letter-spacing: .04em; color: var(--muted); }
+.tags li { border: .0625rem solid var(--line); border-radius: var(--radius-pill); padding: 0 var(--space-2); font-size: var(--text-xs); letter-spacing: .04em; color: var(--muted); }
 .card-link { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); font-size: var(--text-sm); font-weight: 700; }
 /* A card with two links. The card is an article; its title link is stretched over the whole
    card with ::after, so a click anywhere goes to the primary link and the card lifts like the
