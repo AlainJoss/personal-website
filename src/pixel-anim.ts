@@ -123,19 +123,32 @@ let raf = 0;
 /** End the animation (or cancel it, e.g. on resize) and hand off to the real text. */
 function finish() {
   cancelAnimationFrame(raf);
-  window.removeEventListener('resize', finish); // the geometry was measured once
+  window.removeEventListener('resize', onResize); // the geometry was measured once
   overlays.splice(0).forEach(c => c.remove());
   for (const el of els) el.style.removeProperty('color');
   html.classList.remove('pa-pending');
 }
 
+// Mobile browsers fire resize events that do not change the layout width: the address bar showing
+// or hiding changes only the height, and mobile Chrome fires one right after the overlay canvases
+// are inserted. Cancelling on those ended the animation within a few ms on phones. So a resize
+// ends it only when the layout width really changed (rotation, window resize).
+let startW = 0, startViewportW = 0;
+function onResize() {
+  const viewportW = document.documentElement.clientWidth;
+  const w = els[0].getBoundingClientRect().width;
+  if (Math.abs(viewportW - startViewportW) > 1 || Math.abs(w - startW) > 1) finish();
+}
+
 /** 6 px (from t = 0, drawn now) -> 4 px -> 2 px -> crisp. */
 function play() {
+  startW = els[0].getBoundingClientRect().width;
+  startViewportW = document.documentElement.clientWidth;
   const frames = els.map(el => resolution(measure(el))); // the only layout reads; hides the text inline
   const t0 = performance.now();
   frames.forEach(frame => frame(0)); // step 0, synchronously, before .pa-pending goes
   html.classList.remove('pa-pending');
-  window.addEventListener('resize', finish);
+  window.addEventListener('resize', onResize);
   const tick = () => {
     const t = performance.now() - t0;
     if (t >= STEPS[STEPS.length - 1]) return finish();
