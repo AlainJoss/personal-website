@@ -122,9 +122,9 @@ h1 { font-size: var(--text-2xl); font-weight: 700; line-height: var(--leading-ti
   transition: transform .15s, box-shadow .15s;
 }
 
-/* Plain text links beside the button: no underline, same arrow hint as the cards. */
-.plain-link { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 2.75rem; font-size: var(--text-sm); font-weight: 700; text-decoration: none; }
-.plain-link:hover span, .plain-link:focus-visible span { color: var(--accent); }
+/* Plain text links beside the button: no underline, no border; same hover lift as the button, arrow keeps its colour. */
+.plain-link { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 2.75rem; font-size: var(--text-sm); font-weight: 700; text-decoration: none; transition: transform .15s; }
+.plain-link:hover, .plain-link:focus-visible { transform: var(--lift); }
 
 /* One card style. Only cards that link somewhere lift on hover. */
 .card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
@@ -143,7 +143,7 @@ h1 { font-size: var(--text-2xl); font-weight: 700; line-height: var(--leading-ti
 .card h3 { font-size: var(--text-lg); font-weight: 700; line-height: var(--leading-tight); letter-spacing: -.01em; }
 .card-detail { color: var(--body-secondary); }
 .tags { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; padding: 0; margin-top: auto; }
-.tags li { border: 1px solid var(--line); border-radius: var(--radius-pill); padding: 0 var(--space-2); font-size: var(--text-xs); letter-spacing: .04em; color: var(--muted); }
+.tags li { border: .0625rem solid var(--line); border-radius: var(--radius-pill); padding: 0 var(--space-2); font-size: var(--text-xs); letter-spacing: .04em; color: var(--muted); }
 .card-link { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); font-size: var(--text-sm); font-weight: 700; }
 /* A card with two links. The card is an article; its title link is stretched over the whole
    card with ::after, so a click anywhere goes to the primary link and the card lifts like the
@@ -161,6 +161,11 @@ h1 { font-size: var(--text-2xl); font-weight: 700; line-height: var(--leading-ti
 
 a.card:hover, a.card:focus-visible, .card-stretched:hover, .card-stretched:has(.stretched-link:focus-visible), .button:hover, .button:focus-visible { transform: var(--lift); box-shadow: var(--lift-shadow); }
 
+/* Pixel-reveal (src/pixel-anim.ts): the hero text keeps its layout but is not painted until the
+   animation takes over. The class is only ever added by the inline head script, and removed by
+   the module (or by the head script's failsafe if the module never starts). */
+.pa-pending #heading, .pa-pending .hero .subline { color: transparent; }
+
 @media (max-width: 44em) {
   :root { --text-2xl: 2rem; --space-6: 3rem; }
   .hero { padding-top: var(--space-4); }
@@ -168,7 +173,7 @@ a.card:hover, a.card:focus-visible, .card-stretched:hover, .card-stretched:has(.
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .card, .button { transition: none; }
-  a.card:is(:hover, :focus-visible), .button:is(:hover, :focus-visible) { transform: none; }
+  .card, .button, .plain-link { transition: none; }
+  a.card:is(:hover, :focus-visible), .button:is(:hover, :focus-visible), .plain-link:is(:hover, :focus-visible) { transform: none; }
   .card-stretched:hover, .card-stretched:has(.stretched-link:focus-visible) { transform: none; }
 }
