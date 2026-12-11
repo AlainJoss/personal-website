@@ -20,6 +20,16 @@ const { meta, topBar, hero, work, about, contact } = site;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+    <!-- Pixel-reveal: hide the hero text before first paint when an animation will play
+         (src/pixel-anim.ts takes over). Only JS adds the class; the timeout is a failsafe. -->
+    <script is:inline>
+      (function () {
+        if (new URLSearchParams(location.search).get('anim') === '0' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var c = document.documentElement.classList;
+        c.add('pa-pending');
+        setTimeout(function () { c.remove('pa-pending'); }, 1500);
+      })();
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#top">{topBar.skipLink}</a>
@@ -84,6 +94,9 @@ const { meta, topBar, hero, work, about, contact } = site;
         </section>
       </main>
     </div>
+    <script>
+      import '../pixel-anim';
+    </script>
     <script>
       const links = [...document.querySelectorAll<HTMLAnchorElement>('.masthead nav a')];
       const sections = links.map(link => document.querySelector<HTMLElement>(link.hash)).filter((section): section is HTMLElement => section !== null);
