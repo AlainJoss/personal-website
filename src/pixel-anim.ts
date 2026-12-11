@@ -20,7 +20,6 @@ type Geo = {
 const INK = '#231e16';
 const COVER = 0.4;           // a block is ink when the glyphs cover at least this much of it
 const SIZES = [6, 4, 2];     // CSS px per step, for the headline
-const STEPS = [0, 600, 1000, 1400]; // ms: step i covers [STEPS[i], STEPS[i + 1]); crisp from the last
 const overlays: HTMLCanvasElement[] = [];
 
 function canvas(w: number, h: number) {
@@ -66,8 +65,8 @@ function runs(cols: number, rows: number, on: (x: number, y: number) => boolean)
   return out;
 }
 
-/** Puts the overlay in place and returns frame(t), t in ms since the start: step i covers [STEPS[i], STEPS[i + 1]). */
-function resolution(g: Geo) {
+/** Puts the overlay in place and returns frame(t), t in ms since the start: step i covers [steps[i], steps[i + 1]). */
+function resolution(g: Geo, steps: number[]) {
   const { el, dpr, X, Y, W, H } = g, cs = getComputedStyle(el);
   // Rasterise the text offscreen, each character exactly where the browser laid it out. The font
   // is set at its CSS size and the context scaled, as the browser does (same font selection).
@@ -106,7 +105,7 @@ function resolution(g: Geo) {
   let shown = -1;
   return (t: number) => {
     let step = 0;
-    while (step < frames.length - 1 && t >= STEPS[step + 1]) step++;
+    while (step < frames.length - 1 && t >= steps[step + 1]) step++;
     if (step === shown) return;
     shown = step;
     ctx.clearRect(0, 0, W, H);
@@ -120,6 +119,12 @@ const els = [...document.querySelectorAll<HTMLElement>('#heading, .hero .subline
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let raf = 0;
 
+// temporary: remove once a hold time is chosen. Hold of the coarse first step (ms), chosen with
+// ?hold=600|1000|1500|2000|3000 or the preview bar; default 1000. Steps 2 and 3 stay 400 ms each.
+const HOLDS = [600, 1000, 1500, 2000, 3000];
+const asked = Number(new URLSearchParams(location.search).get('hold') || NaN);
+let hold = HOLDS.includes(asked) ? asked : 1000;
+
 /** End the animation (or cancel it, e.g. on resize) and hand off to the real text. */
 function finish() {
   cancelAnimationFrame(raf);
@@ -129,16 +134,18 @@ function finish() {
   html.classList.remove('pa-pending');
 }
 
-/** 6 px (from t = 0, drawn now) -> 4 px -> 2 px -> crisp. */
+/** Coarse step from t = 0 (drawn now), held for the chosen hold -> 4 px (400 ms) -> 2 px (400 ms) -> crisp. */
 function play() {
-  const frames = els.map(el => resolution(measure(el))); // the only layout reads; hides the text inline
+  finish();
+  const steps = [0, hold, hold + 400, hold + 800]; // step i covers [steps[i], steps[i + 1])
+  const frames = els.map(el => resolution(measure(el), steps)); // the only layout reads; hides the text inline
   const t0 = performance.now();
   frames.forEach(frame => frame(0)); // step 0, synchronously, before .pa-pending goes
   html.classList.remove('pa-pending');
   window.addEventListener('resize', finish);
   const tick = () => {
     const t = performance.now() - t0;
-    if (t >= STEPS[STEPS.length - 1]) return finish();
+    if (t >= steps[steps.length - 1]) return finish();
     frames.forEach(frame => frame(t));
     raf = requestAnimationFrame(tick);
   };
@@ -153,4 +160,26 @@ if (html.classList.contains('pa-pending') && !reduced) {
   try { play(); } catch { finish(); } // never leave the text hidden
 } else {
   finish();
+}
+
+// temporary: remove once a hold time is chosen (preview bar; not shown under reduced motion).
+const bar = document.querySelector<HTMLElement>('[data-preview-chrome]');
+if (bar && !reduced) {
+  const buttons = [...bar.querySelectorAll<HTMLButtonElement>('[data-hold]')];
+  const mark = () => buttons.forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.hold) === hold)));
+  mark();
+  bar.hidden = false;
+  bar.addEventListener('click', e => {
+    const b = (e.target as Element).closest<HTMLButtonElement>('button');
+    if (!b) return;
+    if (b.dataset.hold !== undefined) {
+      hold = Number(b.dataset.hold);
+      const url = new URL(location.href);
+      url.searchParams.set('hold', String(hold));
+      history.replaceState(history.state, '', url);
+      mark();
+    }
+    clearTimeout((window as unknown as { __paFailsafe?: number }).__paFailsafe);
+    try { play(); } catch { finish(); }
+  });
 }
