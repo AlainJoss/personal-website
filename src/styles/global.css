@@ -122,9 +122,9 @@ h1 { font-size: var(--text-2xl); font-weight: 700; line-height: var(--leading-ti
   transition: transform .15s, box-shadow .15s;
 }
 
-/* Plain text links beside the button: no underline, same arrow hint as the cards. */
-.plain-link { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 2.75rem; font-size: var(--text-sm); font-weight: 700; text-decoration: none; }
-.plain-link:hover span, .plain-link:focus-visible span { color: var(--accent); }
+/* Plain text links beside the button: no underline, no border; same hover lift as the button, arrow keeps its colour. */
+.plain-link { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 2.75rem; font-size: var(--text-sm); font-weight: 700; text-decoration: none; transition: transform .15s; }
+.plain-link:hover, .plain-link:focus-visible { transform: var(--lift); }
 
 /* One card style. Only cards that link somewhere lift on hover. */
 .card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
@@ -178,7 +178,7 @@ a.card:hover, a.card:focus-visible, .card-stretched:hover, .card-stretched:has(.
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .card, .button { transition: none; }
-  a.card:is(:hover, :focus-visible), .button:is(:hover, :focus-visible) { transform: none; }
+  .card, .button, .plain-link { transition: none; }
+  a.card:is(:hover, :focus-visible), .button:is(:hover, :focus-visible), .plain-link:is(:hover, :focus-visible) { transform: none; }
   .card-stretched:hover, .card-stretched:has(.stretched-link:focus-visible) { transform: none; }
 }
